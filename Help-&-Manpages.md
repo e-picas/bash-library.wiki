@@ -19,14 +19,14 @@ files etc. The library can help building these informations in four ways:
 
 The library builds these strings using some variables defined in each script. As long as one
 of these variables is defined, it will be shown in the concerned string. You can create rich
-contents using [tagged strings](Colorized-contents.md) for all of these texts.
+contents using [tagged strings](https://github.com/atelierspierrot/piwi-bash-library/wiki/Colorized-contents#in-text-tags) for all of these texts.
 
 
 ## Global variables
 
 The very first thing to do when you use the library in your scripts is to define the variables
 contained in the `SCRIPT_VARS` table. They are used in many ways (for instance in the
-"fallback" system described below). Please refer to the [Documentation](../DOCUMENTATION.md)
+"fallback" system described below). Please refer to the [Documentation](https://github.com/atelierspierrot/piwi-bash-library/blob/master/DOCUMENTATION.md)
 of your library's version for the last variables'list to use.
 
     SCRIPT_VARS=(
@@ -61,7 +61,7 @@ of your library's version for the last variables'list to use.
 
 The `NAME`, `VERSION` and `DESCRIPTION` variables are important as they will be used in all the
 informational strings. The `DATE` variable MAY be defined, but is not required if you use the 
-[internal versioning system](Versioning-Licensing.md). For each of the informational strings
+[internal versioning system](https://github.com/atelierspierrot/piwi-bash-library/wiki/Versioning-&-Licensing). For each of the informational strings
 described in this document, only the `NAME`, `VERSION` and `DATE` will NEVER be replaced by their
 suffixed equivalent.
 
