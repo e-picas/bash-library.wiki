@@ -5,6 +5,7 @@
 -   [Last release](https://github.com/atelierspierrot/piwi-bash-library/releases)
     -   [DOCUMENTATION](https://github.com/atelierspierrot/piwi-bash-library/blob/master/DOCUMENTATION.md)
     -   [MANPAGE](https://github.com/atelierspierrot/piwi-bash-library/blob/master/MANPAGE.md)
+    -   [ChangeLog](https://github.com/atelierspierrot/piwi-bash-library/blob/master/ChangeLog)
 -   [Scripts Usage](https://github.com/atelierspierrot/piwi-bash-library/wiki/Scripts-Usage)
     -   [Classic usage](https://github.com/atelierspierrot/piwi-bash-library/wiki/Scripts-Usage#classic-script-usage)
     -   [Library implementation](https://github.com/atelierspierrot/piwi-bash-library/wiki/Scripts-Usage#implementation-in-the-library)
