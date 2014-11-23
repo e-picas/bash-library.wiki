@@ -1,6 +1,3 @@
-Colorized contents
-==================
-
 The library embeds a set of methods to construct some colorized text contents in terminal.
 
 For a full example with custom options, see the `demo/colors-test.sh` script.
