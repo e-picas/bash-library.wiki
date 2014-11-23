@@ -5,6 +5,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 "RECOMMENDED", "MAY", and "OPTIONAL" in the documentation are to be interpreted as described
 in [RFC 2119](http://tools.ietf.org/html/rfc2119).
 
+For a quick access, you can read the documentation of last version of the library at <https://github.com/atelierspierrot/piwi-bash-library/blob/master/DOCUMENTATION.md> and its manpage at <https://github.com/atelierspierrot/piwi-bash-library/blob/master/MANPAGE.md>.
 
 ## Documentation contents
 
