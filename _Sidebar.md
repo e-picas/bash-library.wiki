@@ -2,6 +2,8 @@
     -   [Documentation contents](https://github.com/atelierspierrot/piwi-bash-library/wiki#documentation-contents)
     -   [Installation](https://github.com/atelierspierrot/piwi-bash-library/wiki#installation)
     -   [Usage](https://github.com/atelierspierrot/piwi-bash-library/wiki#usage)
+-   [DOCUMENTATION](https://github.com/atelierspierrot/piwi-bash-library/blob/master/DOCUMENTATION.md)
+-   [MANPAGE](https://github.com/atelierspierrot/piwi-bash-library/blob/master/MANPAGE.md)
 -   [Scripts Usage](https://github.com/atelierspierrot/piwi-bash-library/wiki/Scripts-Usage)
     -   [Classic usage](https://github.com/atelierspierrot/piwi-bash-library/wiki/Scripts-Usage#classic-script-usage)
     -   [Library implementation](https://github.com/atelierspierrot/piwi-bash-library/wiki/Scripts-Usage#implementation-in-the-library)
