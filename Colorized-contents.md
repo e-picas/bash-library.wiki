@@ -1,5 +1,5 @@
-Colorized contents - Piwi-Bash-Library
-======================================
+Colorized contents
+==================
 
 The library embeds a set of methods to construct some colorized text contents in terminal.
 
