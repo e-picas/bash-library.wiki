@@ -10,7 +10,7 @@ in [RFC 2119](http://tools.ietf.org/html/rfc2119).
 
 The library defines a set of methods and variables. Some specific features are described
 in a specific documentation file in this directory, and the default usage is described here.
-Some test scripts (not required to use the library) are defined in the [`demo/` directory](../demo).
+Some test scripts (not required to use the library) are defined in the [`demo/` directory](https://github.com/atelierspierrot/piwi-bash-library/tree/master/demo).
 
 For a full example, run the `demo/test.sh` script.
 
@@ -19,17 +19,17 @@ For a model to use to build your own scripts, use a copy of `demo/dev.sh`.
 For more informations about library's usage in your scripts, please see the following
 documentations:
 
--   [Scripts Usage](Scripts-Usage.md) explains how to use the [Common options](Common-Options.md)
+-   [Scripts Usage](https://github.com/atelierspierrot/piwi-bash-library/wiki/Scripts-Usage) explains how to use the [Common options](https://github.com/atelierspierrot/piwi-bash-library/wiki/Common-Options)
     handled by the library ; the "common options" are defined according to the best practices
     and usages in *NIX commands
--   [Help & Manpages](Help-Manpages.md) will show you how to create information strings and
-    manuals for your scripts ; a special [Versioning & Licensing](Versioning-Licensing.md) documentation
+-   [Help & Manpages](https://github.com/atelierspierrot/piwi-bash-library/wiki/Help-Manpages) will show you how to create information strings and
+    manuals for your scripts ; a special [Versioning & Licensing](https://github.com/atelierspierrot/piwi-bash-library/wiki/Versioning-Licensing) documentation
     explains the usage of "in-script"'s variables to correctly name and versioned your scripts
--   [Colorized Contents](Colorized-Contents.md) explains how the library handles the construction of
+-   [Colorized Contents](https://github.com/atelierspierrot/piwi-bash-library/wiki/Colorized-Contents) explains how the library handles the construction of
     colorized and styled terminal output
--   [Scripts Install](Scripts-Install.md) describes the library's installation wizard you can use for
+-   [Scripts Install](https://github.com/atelierspierrot/piwi-bash-library/wiki/Scripts-Install) describes the library's installation wizard you can use for
     your scripts
--   finally, the [Development](Development.md) explains the rules to follow to write well-coded and
+-   finally, the [Development](https://github.com/atelierspierrot/piwi-bash-library/wiki/Development) explains the rules to follow to write well-coded and
     well-documentated scripts
 
 
