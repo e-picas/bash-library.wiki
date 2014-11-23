@@ -1,3 +1,0 @@
--   [last release](https://github.com/atelierspierrot/piwi-bash-library/releases)
--   [master branch](https://github.com/atelierspierrot/piwi-bash-library)
--   ["wip" branch](https://github.com/atelierspierrot/piwi-bash-library/tree/wip) (development branch)
