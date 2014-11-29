@@ -40,6 +40,10 @@ methods names but some more informations like arguments and comments can be show
 As the automatic documentation is constructed parsing the library file content, this content
 must follow some simple rules of construction:
 
+-   the *documentable* part of your script must surrounded between special marks:
+
+        ##@!@##
+
 -   each section of methods or variables has a title:
 
         #### TITLE #########################################
@@ -58,22 +62,22 @@ must follow some simple rules of construction:
 
 ### DocBlocks overview
 
-. Sections titles are constructed like `#### TITLE (#+)`: four sharps followed by the title
+. Section titles are constructed like `#### TITLE (#+)`: four sharps followed by the title
 itself surrounded by spaces then one or more sharps.
 
-. A variable name's comment is constructed like `##@ NAME ...`: two sharps followed by a space
-followed by the at sign and the variable name surrounded by spaces.
+. A variable name comment is constructed like `##@ NAME ...`: two sharps followed by an at sign 
+and the variable name with a comment surrounded by spaces.
 
-. A function name's comment is constructed like `#### name ( arg1 , arg2=default )`:
+. A function name comment is constructed like `#### name ( arg1 , arg2=default )`:
 four sharps followed by a space, the method name followed by a space, the list of possible
 arguments with their default values if so, between brackets, separated by comas.
 
-. An alias of method name's comment is constructed like `#### / name ( arg1 , arg2=default )`:
+. An alias of method name comment is constructed like `#### / name ( arg1 , arg2=default )`:
 just add a leading slash from the global rule above.
 
 . Parameters, errors and return status can be specified using a tag like `##@param|return|error`
 followed by your comment.
 
-. Other information can be specified using a classic comment form: `## my info`.
+. Other information can be specified using a classic comment form with two sharps: `## my info`.
 
-. To write a comment that will not be shown in the documentation, use: `#! dev comment`.
+. To write a comment that will not be shown in the documentation, use: `#! dev comment` or `##! dev comment`.
