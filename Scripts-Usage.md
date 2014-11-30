@@ -3,7 +3,6 @@ expected by the library.
 
 For a full example and an help for this tutorial, see the `demo/getopts-test.sh` script.
 
-
 ## Classic script usage
 
 The library tries to define the most classic usage of the command line scripts. A global
@@ -17,7 +16,6 @@ We can distinguish in this usage three entities that are explained below:
 1.  the **program**
 2.  some **options** with or without argument, required or not
 3.  some **arguments** to pass to the script, required or not
-
 
 ### The program
 
@@ -36,7 +34,7 @@ a collection of system's and user's `bin/` directories. This is the case of prog
 
 Depending on the system you are running on, you may preceed the program name or the script
 path calling explicitely the shell binary to use to parse it. On Darwin systems for instance,
-you may run semthing like:
+you may run something like:
 
     ~$ bash path/to/script.sh
     OR
@@ -49,8 +47,8 @@ environment variable (like verbosity), select a new working directory etc. Optio
 arguments, optional or required, depending on script definitions.
 
 We can here distinguish two types of "options" : the **short options**, also called **flags**,
-and the **long options**. Most of the time, the short options are just an alias of a long
-option, which name will have a real meaning, for quick script's usage.
+and the **long options**. Most of the time, the short options are just aliases of long
+options, which name will have a real meaning, for quick script's usage.
 
 #### The short options, or "flags"
 
@@ -79,7 +77,7 @@ define a simple behaviour, such as rendering the script verbose, quiet, interact
 A long option is a multi-letters string prefixed by a double-dash: `--my-option`. It can
 accept an argument just like the short options, with the difference that the argument MUST
 be separated from the option name by the equal sign: `--my-option=argument`. The long options
-can NOT be grouped and are often written AFTER the short options.
+can NOT be grouped and are often written AFTER the short options (but this is not required).
 
 #### The end of options
 
@@ -134,7 +132,7 @@ The library defines some methods to get and treat script arguments (global argum
 options' arguments). It defines and uses a new environment variable named `ARGIND` which
 indicates the current argument index, just like `OPTIND` works for options with `getopts`.
 
-To get and loop over arguments, you can use the `get_next_arguments` method, which will load
+To get and loop over arguments, you can use the `get_next_argument` method, which will load
 the "next" argument (the first one for a first usage) in the `ARGUMENT` variable and increments
 `ARGIND` by one:
 
@@ -176,11 +174,11 @@ custom options '-t' and '--test' with arguments):
     OPTIND=1
     while getopts "t:${COMMON_OPTIONS_ALLOWED}" OPTION; do
         OPTARG="${OPTARG#=}"
-        case $OPTION in
+        case "$OPTION" in
             t) 
                 # your script for option 't' with argument $OPTARG
                 ;;
-            -) case $OPTARG in
+            -) case "$OPTARG" in
                 test) 
                     # your script for option 'test' with argument "${OPTARG#*=}"
                     ;;
@@ -191,7 +189,7 @@ custom options '-t' and '--test' with arguments):
 
 To get any long option argument, you can use:
 
-    LONGOPTARG="`get_long_option_arg \"${OPTARG}\"`"
+    LONGOPTARG="$(get_long_option_arg "$OPTARG")"
 
 
 ### Options parsing and error reporting
