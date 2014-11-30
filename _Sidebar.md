@@ -35,3 +35,4 @@
 -   [Development](https://github.com/atelierspierrot/piwi-bash-library/wiki/Development)
     -   [Coding rules](https://github.com/atelierspierrot/piwi-bash-library/wiki/Development#coding-rules)
     -   [Comments for documentation](https://github.com/atelierspierrot/piwi-bash-library/wiki/Development#comments-for-documentation)
+-   [Development notes](https://github.com/atelierspierrot/piwi-bash-library/wiki/Development-Notes)
