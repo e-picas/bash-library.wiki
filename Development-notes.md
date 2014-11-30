@@ -1,3 +1,10 @@
+Check script's syntax
+---------------------
+
+For a first syntax validation, you may run: `bash -n script.sh` or use `set -u` at the top of it.
+
+A very useful tool is available online at <http://www.shellcheck.net/>.
+
 About booleans
 --------------
 
