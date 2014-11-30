@@ -83,7 +83,7 @@ To write a command using the interactive feature, you may use method `interactiv
     cd my/path
     interactive_exec "rm -f a-file.txt"
 
-When interactivity is enabled, user will be questionned about the command to run and this
+When interactivity is enabled, the user will be questionned about the command to run and this
 command will only be executed if he answered `yes` to this question (note that the default
 user response is `yes` to keep a normal script usage). If the user respond `n` or `no`, the
 execution will not be done.
@@ -102,7 +102,7 @@ The `force` feature is managed through the `FORCED` constant flag that can be tu
 options `-f` or `--force`. No method is defined to use it but you can simply test it's value
 writing:
 
-    if $FORCED; then ...; else ...; fi
+    if [ "$FORCED" = 'true' ]; then ...; else ...; fi
 
 ### Debugging
 
