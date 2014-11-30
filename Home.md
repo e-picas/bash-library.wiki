@@ -17,7 +17,7 @@ For a full example, run the `demo/test.sh` script.
 
 For a model to use to build your own scripts, use a copy of `demo/dev.sh`.
 
-For more informations about library's usage in your scripts, please see the following
+For more information about library's usage in your scripts, please see the following
 documentations:
 
 -   [Scripts Usage](https://github.com/atelierspierrot/piwi-bash-library/wiki/Scripts-Usage) explains how to use the [Common options](https://github.com/atelierspierrot/piwi-bash-library/wiki/Common-Options)
@@ -30,7 +30,7 @@ documentations:
     colorized and styled terminal output
 -   [Scripts Install](https://github.com/atelierspierrot/piwi-bash-library/wiki/Scripts-Installation) describes the library's installation wizard you can use for
     your scripts
--   finally, the [Development](https://github.com/atelierspierrot/piwi-bash-library/wiki/Development) explains the rules to follow to write well-coded and
+-   finally, the [Development](https://github.com/atelierspierrot/piwi-bash-library/wiki/Development) page explains the rules to follow to write well-coded and
     well-documentated scripts
 
 
@@ -78,14 +78,14 @@ itself locally or globally. To use it, run:
 
     ~$ path/to/piwi-bash-library.sh help
 
-You can specify the path to install the library with the `-t=PATH` option. By Default, it
+You can specify the path to install the library with the `--target=PATH` option. By Default, it
 will be installed in your `$HOME/bin/` directory.
 
-For a developer user installation, you can use the `-p=full` option which will also install
+For a developer user installation, you can use the `--preset=full` option which will also install
 the following files:
 
 -   `piwi-bash-library-DOC.md` : the development documentation of your current library
--   `piwi-bash-library-REDME.md` : a copy of the "README" file of the package
+-   `piwi-bash-library-README.md` : a copy of the "README" file of the package
 
 It is sometimes useful to include the library file to your project and manage it manually
 under version control. The interface will handle the installation and update of the library
@@ -114,8 +114,8 @@ For a complete loading writing an error if the library is not found (if it is a 
         PADDER=$(printf '%0.1s' "#"{1..1000})
         printf "\n### %*.*s\n    %s\n    %s\n%*.*s\n\n" 0 $(($(tput cols)-4)) "ERROR! ${PADDER}" \
             "Unable to find required library file '${LIBFILE}'!" \
-            "Sent in '$0' line '${LINENO}' by '`whoami`' - pwd is '`pwd`'" \
-            0 $(tput cols) "${PADDER}";
+            "Sent in '$0' line '${LINENO}' by '$(whoami)' - pwd is '$(pwd)'" \
+            0 "$(tput cols)" "$PADDER";
         exit 1
     fi
 
@@ -130,9 +130,9 @@ This way, if the library was not found, your script will end with an error and w
 ### Internal Methods & Variables
 
 A full list of the current library methods and defined variables can be constructed
-parsing the library file itself using common option `documentation` action of the 
+parsing the library file itself using `documentation` action of the 
 library's interface (when you call it directly). The result is a long output
-presenting each variable/method with a description and, if neede, its signature.
+presenting each variable/method with a description and, if needed, its signature.
 
 The documentation output follows some simple rules:
 
