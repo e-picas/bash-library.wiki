@@ -2,7 +2,7 @@ The library handles, if you say so, a set of commonly used arguments that enable
 a set of flags or actions commonly used. See the [Scripts Usage](https://github.com/atelierspierrot/piwi-bash-library/wiki/Scripts-Usage) document
 for a coding usage review.
 
-For a full example with custom options, see the `demo/getopts-test.sh` script.
+For a full example with custom options, see [the `demo/getopts-test.sh` script](http://github.com/atelierspierrot/piwi-bash-library/blob/master/demo/getopts-test.sh).
 
 
 ## Verbosity, Interactivity, Forcing & Debug
@@ -125,7 +125,7 @@ No other method is defined to use it but you can simply test it's value writing:
 
 This mode is automatically disabled in `INTERACTIVE` mode ([see above](#interactivity)).
 
-### Debugging
+### Dry-run
 
 The *dry-run* mode is handled by variable `DRYRUN` and can be turned ON with the option `--dry-run`.
 
