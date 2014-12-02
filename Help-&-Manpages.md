@@ -13,9 +13,8 @@ files etc. The library can help building these informations in four ways:
 -   it can build a very simple "synopsis" in case of error and displayed using the
     `--usage` option
 -   it can build a simple "usage" string ; it is displayed using the `--help` option
-    or after an error
 -   it can build a less simple "manpage-like" information, displayed using the `--man` option
--    it can build a classic "version" string, displayed using the `--version`
+-   it can build a classic "version" string, displayed using the `--version` option
 
 The library builds these strings using some variables defined in each script. As long as one
 of these variables is defined, it will be shown in the concerned string. You can create rich
