@@ -1,7 +1,7 @@
 This document explains the global and common usage of command line scripts as hanlded and
 expected by the library.
 
-For a full example and an help for this tutorial, see the `demo/getopts-test.sh` script.
+For a full example and an help for this tutorial, see [the `demo/getopts-test.sh` script](http://github.com/atelierspierrot/piwi-bash-library/blob/master/demo/getopts-test.sh).
 
 ## Classic script usage
 
@@ -115,9 +115,12 @@ The library can rearrange options and arguments to safely prepare and parse them
 you need to write something like:
 
     rearrange_script_options "$@"
-    if [ "${#SCRIPT_OPTS[@]}" -gt 0 ] && [ "${#SCRIPT_ARGS[@]}" -eq 0 ]; then set -- "${SCRIPT_OPTS[@]}";
-    elif [ "${#SCRIPT_OPTS[@]}" -eq 0 ] && [ "${#SCRIPT_ARGS[@]}" -gt 0 ]; then set -- "${SCRIPT_ARGS[@]}";
-    elif [ "${#SCRIPT_OPTS[@]}" -gt 0 ] && [ "${#SCRIPT_ARGS[@]}" -gt 0 ]; then set -- "${SCRIPT_OPTS[@]}" -- "${SCRIPT_ARGS[@]}";
+    if [ "${#SCRIPT_OPTS[@]}" -gt 0 ] && [ "${#SCRIPT_ARGS[@]}" -eq 0 ];
+        then set -- "${SCRIPT_OPTS[@]}";
+    elif [ "${#SCRIPT_OPTS[@]}" -eq 0 ] && [ "${#SCRIPT_ARGS[@]}" -gt 0 ];
+        then set -- "${SCRIPT_ARGS[@]}";
+    elif [ "${#SCRIPT_OPTS[@]}" -gt 0 ] && [ "${#SCRIPT_ARGS[@]}" -gt 0 ];
+        then set -- "${SCRIPT_OPTS[@]}" -- "${SCRIPT_ARGS[@]}";
     fi
 
 The `rearrange_script_options` method will load script options in the `SCRIPT_OPTS` variable 
@@ -219,9 +222,12 @@ test script).
     LONG_OPTIONS_ALLOWED="test:,${COMMON_LONG_OPTIONS_ALLOWED}"
 
     rearrange_script_options "$@"
-    if [ "${#SCRIPT_OPTS[@]}" -gt 0 ] && [ "${#SCRIPT_ARGS[@]}" -eq 0 ]; then set -- "${SCRIPT_OPTS[@]}";
-    elif [ "${#SCRIPT_OPTS[@]}" -eq 0 ] && [ "${#SCRIPT_ARGS[@]}" -gt 0 ]; then set -- "${SCRIPT_ARGS[@]}";
-    elif [ "${#SCRIPT_OPTS[@]}" -gt 0 ] && [ "${#SCRIPT_ARGS[@]}" -gt 0 ]; then set -- "${SCRIPT_OPTS[@]}" -- "${SCRIPT_ARGS[@]}";
+    if [ "${#SCRIPT_OPTS[@]}" -gt 0 ] && [ "${#SCRIPT_ARGS[@]}" -eq 0 ];
+        then set -- "${SCRIPT_OPTS[@]}";
+    elif [ "${#SCRIPT_OPTS[@]}" -eq 0 ] && [ "${#SCRIPT_ARGS[@]}" -gt 0 ];
+        then set -- "${SCRIPT_ARGS[@]}";
+    elif [ "${#SCRIPT_OPTS[@]}" -gt 0 ] && [ "${#SCRIPT_ARGS[@]}" -gt 0 ];
+        then set -- "${SCRIPT_OPTS[@]}" -- "${SCRIPT_ARGS[@]}";
     fi
 
     parse_common_options_strict
