@@ -8,8 +8,8 @@ For a full example and an help for this tutorial, see the `demo/getopts-test.sh`
 The library tries to define the most classic usage of the command line scripts. A global
 overview of this could be:
 
-    ~$ path/to/script.sh  -flags((=)argument)  --long-option(=argument)  (--)  script arguments
-             [1]                [2(a)]                  [2(b)]          [2(c)]       [3]
+    path/to/script.sh  -flags((=)arg)  --long-opt(=arg)  (--)  script args
+           [1]             [2(a)]            [2(b)]     [2(c)]     [3]
 
 We can distinguish in this usage three entities that are explained below:
 
@@ -77,11 +77,11 @@ define a simple behaviour, such as rendering the script verbose, quiet, interact
 A long option is a multi-letters string prefixed by a double-dash: `--my-option`. It can
 accept an argument just like the short options, with the difference that the argument MUST
 be separated from the option name by the equal sign: `--my-option=argument`. The long options
-can NOT be grouped and are often written AFTER the short options (but this is not required).
+can NOT be grouped.
 
 #### The end of options
 
-The end of command line options can be explicitely written using the special option `--`
+The end of command line options can be explicitely written using the special notation `--`
 (a double dash). This is NOT required but can be useful in some special cases with a long
 set of options with arguments, to tell the script that the rest of the line will be global
 arguments and not options' ones.
@@ -115,22 +115,23 @@ The library can rearrange options and arguments to safely prepare and parse them
 you need to write something like:
 
     rearrange_script_options "$@"
-    [ "${#SCRIPT_OPTS[@]}" -gt 0 ] && set -- "${SCRIPT_OPTS[@]}";
-    [ "${#SCRIPT_ARGS[@]}" -gt 0 ] && set -- "${SCRIPT_ARGS[@]}";
-    [ "${#SCRIPT_OPTS[@]}" -gt 0 -a "${#SCRIPT_ARGS[@]}" -gt 0 ] && set -- "${SCRIPT_OPTS[@]}" -- "${SCRIPT_ARGS[@]}";
+    if [ "${#SCRIPT_OPTS[@]}" -gt 0 ] && [ "${#SCRIPT_ARGS[@]}" -eq 0 ]; then set -- "${SCRIPT_OPTS[@]}";
+    elif [ "${#SCRIPT_OPTS[@]}" -eq 0 ] && [ "${#SCRIPT_ARGS[@]}" -gt 0 ]; then set -- "${SCRIPT_ARGS[@]}";
+    elif [ "${#SCRIPT_OPTS[@]}" -gt 0 ] && [ "${#SCRIPT_ARGS[@]}" -gt 0 ]; then set -- "${SCRIPT_OPTS[@]}" -- "${SCRIPT_ARGS[@]}";
+    fi
 
 The `rearrange_script_options` method will load script options in the `SCRIPT_OPTS` variable 
-and the arguments in the `SCRIPT_ARGS` variable. As it is not possible to reset the global
+array and the arguments in the `SCRIPT_ARGS` variable array. As it is not possible to reset the global
 command line positional parameters inside a function, you need to manually redefine them
-using the `set` program as shown above. Doing so, you can be safely sure after these lines
-to have the correct options, loaded with their arguments if so (even if they are multi-words)
-and the script arguments.
+using [the `set` program](http://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html) as shown above.
+Doing so, you can be safely sure after these lines to have the correct options, loaded with their arguments 
+if so (even if they are multi-words) and the script arguments.
 
 ### Dealing with arguments
 
 The library defines some methods to get and treat script arguments (global arguments, not
 options' arguments). It defines and uses a new environment variable named `ARGIND` which
-indicates the current argument index, just like `OPTIND` works for options with `getopts`.
+indicates the current argument index, just like `OPTIND` works for options with [`getopts`](http://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html#index-getopts).
 
 To get and loop over arguments, you can use the `get_next_argument` method, which will load
 the "next" argument (the first one for a first usage) in the `ARGUMENT` variable and increments
@@ -204,7 +205,7 @@ and `COMMON_LONG_OPTIONS_ALLOWED` and complete them with your own options, like:
     LONG_OPTIONS_ALLOWED="test:,${COMMON_LONG_OPTIONS_ALLOWED}"
 
 This way, the `parse_common_options_strict` method will consider the '-t' option as allowed
-but will throw an error with the '-z' option that seems not allowed. It works the same for
+but will throw an error with the '-z' option that seems not allowed. It works the same way for
 long options.
 
 
@@ -218,9 +219,10 @@ test script).
     LONG_OPTIONS_ALLOWED="test:,${COMMON_LONG_OPTIONS_ALLOWED}"
 
     rearrange_script_options "$@"
-    [ "${#SCRIPT_OPTS[@]}" -gt 0 ] && set -- "${SCRIPT_OPTS[@]}";
-    [ "${#SCRIPT_ARGS[@]}" -gt 0 ] && set -- "${SCRIPT_ARGS[@]}";
-    [ "${#SCRIPT_OPTS[@]}" -gt 0 -a "${#SCRIPT_ARGS[@]}" -gt 0 ] && set -- "${SCRIPT_OPTS[@]}" -- "${SCRIPT_ARGS[@]}";
+    if [ "${#SCRIPT_OPTS[@]}" -gt 0 ] && [ "${#SCRIPT_ARGS[@]}" -eq 0 ]; then set -- "${SCRIPT_OPTS[@]}";
+    elif [ "${#SCRIPT_OPTS[@]}" -eq 0 ] && [ "${#SCRIPT_ARGS[@]}" -gt 0 ]; then set -- "${SCRIPT_ARGS[@]}";
+    elif [ "${#SCRIPT_OPTS[@]}" -gt 0 ] && [ "${#SCRIPT_ARGS[@]}" -gt 0 ]; then set -- "${SCRIPT_OPTS[@]}" -- "${SCRIPT_ARGS[@]}";
+    fi
 
     parse_common_options_strict
 
@@ -228,13 +230,13 @@ test script).
     OPTIND=1
     while getopts ":at:${OPTIONS_ALLOWED}" OPTION; do
         OPTARG="${OPTARG#=}"
-        case $OPTION in
+        case "$OPTION" in
             t) _echo " - option 't': receiving argument \"${OPTARG}\"";;
             a) echo " - test option A";;
             -)  # for long options with argument, use fct 'get_long_option_arg ( $arg )'
-                LONGOPTARG="`get_long_option_arg \"${OPTARG}\"`"
-                case $OPTARG in
-                    test*) _echo " - option 'test': receiving argument \"${LONGOPTARG}\"";;
+                LONGOPTARG="$(get_long_option_arg "$OPTARG")"
+                case "$OPTARG" in
+                    test*) _echo " - option 'test': receiving argument '${LONGOPTARG}'";;
                     ?) echo " - unknown long option '$OPTARG'";;
                 esac ;;
             ?) echo " - unknown option '$OPTION'";;
