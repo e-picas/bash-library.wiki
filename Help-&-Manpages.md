@@ -1,7 +1,7 @@
 The library can construct a **usage** string to quickly inform user about a script "how-to"
 and a kind of **manpage** for each script, as the manual string of the library itself.
 
-For a full example, see the `demo/manpage-test.sh` script.
+For a full example, see [the `demo/manpage-test.sh` script](http://github.com/atelierspierrot/piwi-bash-library/blob/master/demo/manpage-test.sh).
 
 ## Presentation
 
@@ -180,7 +180,7 @@ To define these strings in your script, you must define each item of the `VERSIO
 
 ## Samples
 
-Below is the sample of the `demo/getopts-test.sh` manpage ; have a look in the script to
+Below is the sample of [the `demo/getopts-test.sh`](http://github.com/atelierspierrot/piwi-bash-library/blob/master/demo/getopts-test.sh) manpage ; have a look in the script to
 learn how it is constructed.
 
 -   the `--version` option:
