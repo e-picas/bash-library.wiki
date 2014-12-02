@@ -161,7 +161,7 @@ terminal.
 
 ## GNU version string
 
-The library also handles the construction of a "classic" GNU version string, with the name and
+The library also handles the construction of a "classic" [GNU version string](https://www.gnu.org/prep/standards/html_node/_002d_002dversion.html#g_t_002d_002dversion), with the name and
 version of the script, its license and copyright informations and a random additional string.
 
 To define these strings in your script, you must define each item of the `VERSION_VARS` table:
