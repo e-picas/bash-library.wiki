@@ -3,6 +3,14 @@ a fork of the repository to modify a thing or add a feature, please read the rul
 and try to follow them as possible.
 
 
+## Quick tests
+
+When you search a variable value or want to test a method, you can use the special `continue`
+action of the library to ask it to do nothing but load its environment:
+
+    ./src/piwi-bash-library.sh continue && echo "${SCRIPT_VARS[*]}"
+
+
 ## Coding rules
 
 ### Methods

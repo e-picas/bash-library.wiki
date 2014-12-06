@@ -42,7 +42,7 @@ The library uses the following constants to build the `--version` option output 
 with their default values in the library):
 
     LICENSE             ="License ${LIB_LICENSE}: <${LIB_LICENSE_URL}>"
-    COPYRIGHT           ="Copyright (c) 2013-2014 Les Ateliers Pierrot <http://www.ateliers-pierrot.fr/>"
+    COPYRIGHT           ="Copyright (c) 2013-2014 Pierre Cassat <http://e-piwi.fr/>"
     SOURCES             ="Sources & updates: <${LIB_SOURCES_URL}>"
     ADDITIONAL_INFO     ="This is free software: you are free to change and redistribute it ; there is NO WARRANTY, to the extent permitted by law.";
 

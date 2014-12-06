@@ -1,7 +1,7 @@
 The library can construct a **usage** string to quickly inform user about a script "how-to"
 and a kind of **manpage** for each script, as the manual string of the library itself.
 
-For a full example, see [the `demo/manpage-test.sh` script](http://github.com/atelierspierrot/piwi-bash-library/blob/master/demo/manpage-test.sh).
+For a full example, see [the `demo/manpage-test.sh` script](http://github.com/piwi/bash-library/blob/master/demo/manpage-test.sh).
 
 ## Presentation
 
@@ -18,7 +18,7 @@ files etc. The library can help building these information in four ways:
 
 The library builds these strings using some variables defined in each script. As long as one
 of these variables is defined, it will be shown in the concerned string. You can create rich
-contents using [tagged strings](https://github.com/atelierspierrot/piwi-bash-library/wiki/Colorized-contents#in-text-tags) 
+contents using [tagged strings](https://github.com/piwi/bash-library/wiki/Colorized-contents#in-text-tags) 
 for all of these texts.
 
 
@@ -26,7 +26,7 @@ for all of these texts.
 
 The very first thing to do when you use the library in your scripts is to define the variables
 contained in the `SCRIPT_VARS` table. They are used in many ways (for instance in the
-"fallback" system described below). Please refer to the [Documentation](https://github.com/atelierspierrot/piwi-bash-library/blob/master/DOCUMENTATION.md)
+"fallback" system described below). Please refer to the [Documentation](https://github.com/piwi/bash-library/blob/master/DOCUMENTATION.md)
 of your library's version for the last variables' list to use.
 
     SCRIPT_VARS=(
@@ -38,30 +38,28 @@ of your library's version for the last variables' list to use.
         DATE            # the date of this version
         DESCRIPTION     # a short presentation of the script
         LICENSE         # the license type protecting the script
-        HOMEPAGE        # an URL of the script sources or your command website
-        SYNOPSIS        # your script's general synopsis
-        OPTIONS         # your script's options description
+        HOMEPAGE        # an URL of the script sources or its website
+        SYNOPSIS        # the script's general synopsis
+        OPTIONS         # the script's options description
         
         # these are optional:
         
-        EXAMPLES        # examples infos
+        EXAMPLES        # examples info
         EXIT_STATUS     # exist statuses if so
         FILES           # concerned files
         ENVIRONMENT     # environment variables
         COPYRIGHT       # copyright info
-        BUGS            # how to transmit bugs infos
-        AUTHOR          # author's infos
-        SEE_ALSO        # see alos infos
-        COPYRIGHT       # copyright info
-        LICENSE         # license info specific for "version"
+        BUGS            # how to transmit bugs
+        AUTHOR          # author's info
+        SEE_ALSO        # "see also" info
         SOURCES         # sources info (defaults to HOMEPAGE)
-        ADDITIONAL_INFO # a random and free aditionnal information
+        ADDITIONAL_INFO # a random and free additional information
 
     )
 
 The `NAME`, `VERSION` and `DESCRIPTION` variables are important as they will be used in all the
 informational strings. The `DATE` variable MAY be defined, but is not required if you use the 
-[internal versioning system](https://github.com/atelierspierrot/piwi-bash-library/wiki/Versioning-&-Licensing). 
+[internal versioning system](https://github.com/piwi/bash-library/wiki/Versioning-&-Licensing). 
 For each of the informational strings described in this document, only the `NAME`, `VERSION` 
 and `DATE` will NEVER be replaced by their suffixed equivalent.
 
@@ -132,19 +130,19 @@ manpages structure ; they use the `_MANPAGE` suffix:
         SYNOPSIS                  # global var
         DESCRIPTION_MANPAGE       # special long description used only for "man" string
         OPTIONS_MANPAGE           # global var
-        EXAMPLES_MANPAGE          # examples infos
+        EXAMPLES_MANPAGE          # examples info
         EXIT_STATUS_MANPAGE       # exist statuses if so
         FILES_MANPAGE             # concerned files
         ENVIRONMENT_MANPAGE       # environment variables
         COPYRIGHT_MANPAGE         # copyright info
-        BUGS_MANPAGE              # how to transmit bugs infos
-        AUTHOR_MANPAGE            # author's infos
-        SEE_ALSO_MANPAGE          # see alos infos
+        BUGS_MANPAGE              # how to transmit bugs
+        AUTHOR_MANPAGE            # author's info
+        SEE_ALSO_MANPAGE          # "see also" info
     )
 
 To define a script description, just write in your script:
 
-    DESCRIPTION="\
+    DESCRIPTION_MANPAGE="\
     my description\n\
     my <bold>tagged text</bold>\n\
     ...";
@@ -181,22 +179,22 @@ To define these strings in your script, you must define each item of the `VERSIO
 
 ## Samples
 
-Below is the sample of [the `demo/getopts-test.sh`](http://github.com/atelierspierrot/piwi-bash-library/blob/master/demo/getopts-test.sh) 
+Below is the sample of [the `demo/getopts-test.sh`](http://github.com/piwi/bash-library/blob/master/demo/getopts-test.sh) 
 manpage ; have a look in the script to learn how it is constructed.
 
 -   the `--version` option:
 
         Piwi Bash library 1.0.1 wip@292de0572d7a45e71bc22eaf9427908725a64ec3
         An open source day-to-day bash library
-        Copyright (c) 2013-2014 Les Ateliers Pierrot <http://www.ateliers-pierrot.fr/>
+        Copyright (c) 2013-2014 Pierre Cassat <http://e-piwi.fr/>
         License GPL-3.0: <http://www.gnu.org/licenses/gpl-3.0.html>
-        Sources & updates: <https://github.com/atelierspierrot/piwi-bash-library>
+        Sources & updates: <https://github.com/piwi/bash-library>
         This is free software: you are free to change and redistribute it ; there is NO WARRANTY, to the extent permitted by law.
 
 -   the `--usage` option:
 
         usage: demo/getopts-test.sh  [-h|f|i|q|v|x|V|d|l]
-            [-a]  [-t [=value]]  [--test [=value]]  --  <arguments>
+               [-a]  [-t [=value]]  [--test [=value]]  --  <arguments>
         Run option '-h' for help.
 
 -   the `--help` option:
@@ -209,24 +207,24 @@ manpage ; have a look in the script to learn how it is constructed.
 
         usage: demo/getopts-test.sh -[common options] -[script options [=value]] [--] [arguments]
 
-            -t, --test=ARG            test a short and long option with argument
-            -a                        a single short option to test options order
-            -v, --verbose            increase script verbosity
-            -q, --quiet                decrease script verbosity, nothing will be written unless errors
-            -f, --force                force some commands to not prompt confirmation
-            -i, --interactive        ask for confirmation before any action
-            -x, --debug                enable debug mode
-            -d, --working-dir=PATH    redefine the working directory (default is 'pwd' - 'PATH' must exist)
-            -l, --log=FILENAME        define the log filename to use (default is 'piwibashlib.log')
-            --dry-run                see commands to run but not run them actually
+            -t, --test=ARG          test a short and long option with argument
+            -a                      a single short option to test options order
+            -v, --verbose           increase script verbosity
+            -q, --quiet             decrease script verbosity, nothing will be written unless errors
+            -f, --force             force some commands to not prompt confirmation
+            -i, --interactive       ask for confirmation before any action
+            -x, --debug             enable debug mode
+            -d, --working-dir=PATH  redefine the working directory (default is 'pwd' - 'PATH' must exist)
+            -l, --log=FILENAME      define the log filename to use (default is 'piwibashlib.log')
+            --dry-run               see commands to run but not run them actually
 
-            -V, --version    see the script version when available
-                            use option '-q' to get the version number only
-            -h, --help        show this information message
-            --usage            show quick usage information
-            --man            see the current script manpage if available
-                            a 'manpage-like' output will be guessed otherwise
-            --libvers        see the library version
+            -V, --version           see the script version when available
+                                    use option '-q' to get the version number only
+            -h, --help              show this information message
+            --usage                 show quick usage information
+            --man                   see the current script manpage if available
+                                    a 'manpage-like' output will be guessed otherwise
+            --libvers               see the library version
 
 -   the `--man` option:
 
@@ -248,25 +246,25 @@ manpage ; have a look in the script to learn how it is constructed.
                 - the last common option 'x' is NOT parsed at all as it is after '--'.
 
         OPTIONS
-            -t, --test=ARG    test a short and long option with argument
-            -a        a single short option to test options order
+            -t, --test=ARG      test a short and long option with argument
+            -a                  a single short option to test options order
 
-            Common options (to use first):
-            -h, --help    show this information message
-            -v, --verbose    increase script verbosity
-            -q, --quiet    decrease script verbosity, nothing will be written unless errors
-            -f, --force    force some commands to not prompt confirmation
-            -i, --interactive    ask for confirmation before any action
-            -x, --debug    see commands to run but not run them actually
-            --libvers    see the library version
-            --libhelp    see the library manpage
+        Common options (to use first):
+            -h, --help          show this information message
+            -v, --verbose       increase script verbosity
+            -q, --quiet         decrease script verbosity, nothing will be written unless errors
+            -f, --force         force some commands to not prompt confirmation
+            -i, --interactive   ask for confirmation before any action
+            -x, --debug         see commands to run but not run them actually
+            --libvers           see the library version
+            --libhelp           see the library manpage
 
         You can group short options like '-xc', set an option argument like '-d(=)value'
         or '--long=value' and use '--' to explicitly specify the end of the script options.
 
         DEPENDENCIES
             This script is based on the Bash shell library, "The open source bash library of Les Ateliers Pierrot".
-            Package [atelierspierrot/piwi-bash-library] version [0.0.1].
-            Licensed under GPL-3.0 - Copyleft (c) Les Ateliers Pierrot <http://www.ateliers-pierrot.fr/> - Some rights reserved.
-            For sources & updates, see <http://github.com/atelierspierrot/piwi-bash-library>.
-            For bug reports, see <http://github.com/atelierspierrot/piwi-bash-library/issues>.
+            Package [piwi/bash-library] version [0.0.1].
+            Licensed under GPL-3.0 - Copyleft (c) Pierre Cassat <http://e-piwi.fr/> - Some rights reserved.
+            For sources & updates, see <http://github.com/piwi/bash-library>.
+            For bug reports, see <http://github.com/piwi/bash-library/issues>.

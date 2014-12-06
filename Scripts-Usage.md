@@ -2,7 +2,7 @@ This document explains the global and common usage of command line scripts as ha
 expected by the library.
 
 For a full example and an help for this tutorial, see 
-[the `demo/getopts-test.sh` script](http://github.com/atelierspierrot/piwi-bash-library/blob/master/demo/getopts-test.sh).
+[the `demo/getopts-test.sh` script](http://github.com/piwi/bash-library/blob/master/demo/getopts-test.sh).
 
 ## Classic script usage
 

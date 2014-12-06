@@ -6,15 +6,15 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 in [RFC 2119](http://tools.ietf.org/html/rfc2119).
 
 For a quick access, you can read the documentation of last version of the library at 
-[DOCUMENTATION.md](https://github.com/atelierspierrot/piwi-bash-library/blob/master/DOCUMENTATION.md) 
-and its manpage at [MANPAGE.md](https://github.com/atelierspierrot/piwi-bash-library/blob/master/MANPAGE.md).
+[DOCUMENTATION.md](https://github.com/piwi/bash-library/blob/master/DOCUMENTATION.md) 
+and its manpage at [MANPAGE.md](https://github.com/piwi/bash-library/blob/master/MANPAGE.md).
 
 ## Documentation contents
 
 The library defines a set of methods and variables. Some specific features are described
 in a specific documentation file in this directory, and the default usage is described here.
 Some test scripts (not required to use the library) are defined in the 
-[`demo/` directory](https://github.com/atelierspierrot/piwi-bash-library/tree/master/demo).
+[`demo/` directory](https://github.com/piwi/bash-library/tree/master/demo).
 
 For a full example, run the `demo/test.sh` script.
 
@@ -23,19 +23,19 @@ For a model to use to build your own scripts, use a copy of `demo/dev.sh`.
 For more information about library's usage in your scripts, please see the following
 documentations:
 
--   [Scripts Usage](https://github.com/atelierspierrot/piwi-bash-library/wiki/Scripts-Usage) 
-    explains how to use the [Common options](https://github.com/atelierspierrot/piwi-bash-library/wiki/Common-Options)
+-   [Scripts Usage](https://github.com/piwi/bash-library/wiki/Scripts-Usage) 
+    explains how to use the [Common options](https://github.com/piwi/bash-library/wiki/Common-Options)
     handled by the library ; the "common options" are defined according to the best practices
     and usages in *NIX commands
--   [Help & Manpages](https://github.com/atelierspierrot/piwi-bash-library/wiki/Help-&-Manpages) will 
+-   [Help & Manpages](https://github.com/piwi/bash-library/wiki/Help-&-Manpages) will 
     show you how to create information strings and manuals for your scripts ; a special 
-    [Versioning & Licensing](https://github.com/atelierspierrot/piwi-bash-library/wiki/Versioning-&-Licensing) 
+    [Versioning & Licensing](https://github.com/piwi/bash-library/wiki/Versioning-&-Licensing) 
     documentation explains the usage of "in-script"'s variables to correctly name and versioned your scripts
--   [Colorized Contents](https://github.com/atelierspierrot/piwi-bash-library/wiki/Colorized-Contents) 
+-   [Colorized Contents](https://github.com/piwi/bash-library/wiki/Colorized-Contents) 
     explains how the library handles the construction of colorized and styled terminal output
--   [Scripts Install](https://github.com/atelierspierrot/piwi-bash-library/wiki/Scripts-Installation) 
+-   [Scripts Install](https://github.com/piwi/bash-library/wiki/Scripts-Installation) 
     describes the library's installation wizard you can use for your scripts
--   finally, the [Development](https://github.com/atelierspierrot/piwi-bash-library/wiki/Development) 
+-   finally, the [Development](https://github.com/piwi/bash-library/wiki/Development) 
     page explains the rules to follow to write well-coded and well-documented scripts
 
 
@@ -62,7 +62,7 @@ As for any script file, it must have execution rights for all users.
 
 A direct and complete installation, including downloading sources, could be:
 
-    ~$ wget --no-check-certificate https://github.com/atelierspierrot/piwi-bash-library/archive/master.tar.gz
+    ~$ wget --no-check-certificate https://github.com/piwi/bash-library/archive/master.tar.gz
     ~$ tar -xvf master.tar.gz
     ~$ cp piwi-bash-library-master/src/piwi-bash-library.* path/to/your/project/bin/
     ~$ chmod a+x path/to/your/project/bin/piwi-bash-library.sh
@@ -72,7 +72,7 @@ A direct and complete installation, including downloading sources, could be:
 
 If you are a [Composer](http://getcomposer.org/) user, you can add to your package requirements:
 
-    "atelierspierrot/piwi-bash-library": "1.*"
+    "piwi/bash-library": "1.*"
 
 The library will automatically be added in your package's `bin` directory.
 
@@ -98,7 +98,7 @@ files for you.
 
 A direct and complete installation, including downloading sources, could be:
 
-    ~$ wget --no-check-certificate https://github.com/atelierspierrot/piwi-bash-library/archive/master.tar.gz
+    ~$ wget --no-check-certificate https://github.com/piwi/bash-library/archive/master.tar.gz
     ~$ tar -xvf master.tar.gz
     ~$ ./piwi-bash-library-master/src/piwi-bash-library.sh install
 

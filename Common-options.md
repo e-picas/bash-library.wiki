@@ -1,10 +1,10 @@
 The library handles, if you say so, a set of commonly used arguments that enables/disables
 a set of flags or actions commonly used. See the 
-[Scripts Usage](https://github.com/atelierspierrot/piwi-bash-library/wiki/Scripts-Usage) document
+[Scripts Usage](https://github.com/piwi/bash-library/wiki/Scripts-Usage) document
 for a coding usage review.
 
 For a full example with custom options, see 
-[the `demo/getopts-test.sh` script](http://github.com/atelierspierrot/piwi-bash-library/blob/master/demo/getopts-test.sh).
+[the `demo/getopts-test.sh` script](http://github.com/piwi/bash-library/blob/master/demo/getopts-test.sh).
 
 
 ## Verbosity, Interactivity, Forcing & Debug
@@ -38,7 +38,7 @@ enabled some environment constants or not at each script usage.
 
 These options just enables or disables a constant flag in the environment; to make
 them really "works", you will need to use some of the related functions of the library.
-See the [Global documentation](https://github.com/atelierspierrot/piwi-bash-library/wiki) to learn more. Keep in mind that **there
+See the [Global documentation](https://github.com/piwi/bash-library/wiki) to learn more. Keep in mind that **there
 is no automation of these flags effects, you have to us the internal methods to make
 them work**.
 
@@ -169,8 +169,8 @@ To write a string if `DEBUG` is ENABLED, you may use the `debug_echo` method
     the version number ; by default, this will write the version number, the last commit hash
     and the last commit date ;
 
-See the specific [Man-pages](https://github.com/atelierspierrot/piwi-bash-library/wiki/Help-&-Manpages) 
-and [Versioning & Licensing](https://github.com/atelierspierrot/piwi-bash-library/wiki/Versioning-&-Licensing) 
+See the specific [Man-pages](https://github.com/piwi/bash-library/wiki/Help-&-Manpages) 
+and [Versioning & Licensing](https://github.com/piwi/bash-library/wiki/Versioning-&-Licensing) 
 documentation for more information.
 
 
