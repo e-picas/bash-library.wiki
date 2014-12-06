@@ -263,7 +263,7 @@ manpage ; have a look in the script to learn how it is constructed.
         or '--long=value' and use '--' to explicitly specify the end of the script options.
 
         DEPENDENCIES
-            This script is based on the Bash shell library, "The open source bash library of Les Ateliers Pierrot".
+            This script is based on the Bash shell library, "An open source day-to-day bash library".
             Package [piwi/bash-library] version [0.0.1].
             Licensed under GPL-3.0 - Copyleft (c) Pierre Cassat <http://e-piwi.fr/> - Some rights reserved.
             For sources & updates, see <http://github.com/piwi/bash-library>.
