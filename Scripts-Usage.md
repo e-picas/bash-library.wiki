@@ -1,7 +1,8 @@
 This document explains the global and common usage of command line scripts as hanlded and
 expected by the library.
 
-For a full example and an help for this tutorial, see [the `demo/getopts-test.sh` script](http://github.com/atelierspierrot/piwi-bash-library/blob/master/demo/getopts-test.sh).
+For a full example and an help for this tutorial, see 
+[the `demo/getopts-test.sh` script](http://github.com/atelierspierrot/piwi-bash-library/blob/master/demo/getopts-test.sh).
 
 ## Classic script usage
 
@@ -32,8 +33,8 @@ The path of the script may exist from you current working directory, or could be
 in a directory that is included in the global `$PATH` environment variable, which is usually
 a collection of system's and user's `bin/` directories. This is the case of programs.
 
-Depending on the system you are running on, you may preceed the program name or the script
-path calling explicitely the shell binary to use to parse it. On Darwin systems for instance,
+Depending on the system you are running on, you may precede the program name or the script
+path calling explicitly the shell binary to use to parse it. On Darwin systems for instance,
 you may run something like:
 
     ~$ bash path/to/script.sh
@@ -81,7 +82,7 @@ can NOT be grouped.
 
 #### The end of options
 
-The end of command line options can be explicitely written using the special notation `--`
+The end of command line options can be explicitly written using the special notation `--`
 (a double dash). This is NOT required but can be useful in some special cases with a long
 set of options with arguments, to tell the script that the rest of the line will be global
 arguments and not options' ones.
@@ -134,13 +135,14 @@ if so (even if they are multi-words) and the script arguments.
 
 The library defines some methods to get and treat script arguments (global arguments, not
 options' arguments). It defines and uses a new environment variable named `ARGIND` which
-indicates the current argument index, just like `OPTIND` works for options with [`getopts`](http://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html#index-getopts).
+indicates the current argument index, just like `OPTIND` works for options with 
+[`getopts`](http://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html#index-getopts).
 
 To get and loop over arguments, you can use the `get_next_argument` method, which will load
 the "next" argument (the first one for a first usage) in the `ARGUMENT` variable and increments
 `ARGIND` by one:
 
-    # initialy
+    # initially
     echo $ARGIND
     0
     echo $ARGUMENT

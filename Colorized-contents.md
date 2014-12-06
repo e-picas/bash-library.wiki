@@ -1,8 +1,10 @@
 The library embeds a set of methods to construct some colorized text contents in terminal.
 
-For a full example with custom options, see [the `demo/colors-test.sh` script](http://github.com/atelierspierrot/piwi-bash-library/blob/master/demo/colors-test.sh).
+For a full example with custom options, see 
+[the `demo/colors-test.sh` script](http://github.com/atelierspierrot/piwi-bash-library/blob/master/demo/colors-test.sh).
 
-You can test colors rendering in your terminal using [the `demo/colors-rendering-benchmark.sh` script](http://github.com/atelierspierrot/piwi-bash-library/blob/master/demo/colors-rendering-benchmark.sh).
+You can test colors rendering in your terminal using 
+[the `demo/colors-rendering-benchmark.sh` script](http://github.com/atelierspierrot/piwi-bash-library/blob/master/demo/colors-rendering-benchmark.sh).
 
 
 ## Foreground, background and text options
@@ -32,16 +34,16 @@ options. These codes can be used to build the final terminal colorization tag:
 
     \033[ TEXT OPTION ; FOREGROUND OPTION ; BACKGROUND OPTION m
 
-Some helping methods are defined to get these full fromated tags:
+Some helping methods are defined to get these full formatted tags:
 
--    `get_text_format_tag ( code )` to get a formated tag for this code,
+-    `get_text_format_tag ( code )` to get a formatted tag for this code,
 -    `get_color_code ( name , background=FALSE )` to get a color code by color name (`foreground`
      by default, set the second argument on `true` to get background code),
--    `get_color_tag ( name , background=FALSE )` to get a color formated tag by color name (`foreground`
+-    `get_color_tag ( name , background=FALSE )` to get a color formatted tag by color name (`foreground`
      by default, set the second argument on `true` to get background code),
 -    `get_text_option_code ( name )` to get a text option code by text option name,
--    `get_text_option_tag ( name )` to get a text option formated tag by text option name,
--    `get_text_option_tag_close ( name )` to get a closing text option formated tag by text option name,
+-    `get_text_option_tag ( name )` to get a text option formatted tag by text option name,
+-    `get_text_option_tag_close ( name )` to get a closing text option formatted tag by text option name,
 
 You can also build a complete string colorized (fully) calling method:
 
@@ -67,7 +69,7 @@ your text between opening and closing special tags constructed as XML tags `<...
 and fill each tag with the name of the text option to use, the color name for foreground and
 the color name prefixed by `bg` for a background color.
 
-You can also use imbricated tags (note here that the rendering is not guaranteed depending
+You can also use imbrication tags (note here that the rendering is not guaranteed depending
 on user's system).
 
 To build the final colorized string, just run:
@@ -75,11 +77,11 @@ To build the final colorized string, just run:
     parse_color_tags "the string"
 
 If your string is contained in a bash variable, you HAVE to surround the variable name between
-doubel quotes like:
+double quotes like:
 
     parse_color_tags "$MYSTRING"
 
 If your string is contained in a bash variable, you HAVE to surround the variable name between
-doubel quotes like:
+double quotes like:
 
     parsecolortags "$MYSTRING"

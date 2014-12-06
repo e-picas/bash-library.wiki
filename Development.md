@@ -34,7 +34,7 @@ escape each line by a trailing `\` and finish with a `;`.
 
 A documentation can be generated parsing the library script using method `libdoc` (called
 by option `--libdoc`). By default, this documentation only contains sections titles and 
-methods names but some more informations like arguments and comments can be shown in
+methods names but some more information like arguments and comments can be shown in
 *verbose* mode (with option `-v`).
 
 As the automatic documentation is constructed parsing the library file content, this content

@@ -17,8 +17,8 @@ rules to be compliant with standards.
 
 Give your scripts a version number is, of course, not an obligation. But it can be very
 useful to identify evolutions and compare an actual version to yours. The library itself
-uses a version number constructed following the Semantice versioning: `X.Y.Z` where `X`
-is the major version reference, `Y` is a minor version number and `Z` the last bugfix version.
+uses a version number constructed following the *Semantice versioning*: `X.Y.Z` where `X`
+is the major version reference, `Y` is a minor version number and `Z` the last bug-fix version.
 
 Once it has been published, a release MUST NOT (never !!) change its version number.
 

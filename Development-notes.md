@@ -8,9 +8,12 @@ A very useful tool is available online at <http://www.shellcheck.net/>.
 About booleans
 --------------
 
-Using booleans in scripts is always very useful. The problem is that the *bash* shell (and any other shell) does not "type" variables to let user mytest a boolean the same way he would in other languages.
+Using booleans in scripts is always very useful. The problem is that the *bash* shell 
+(and any other shell) does not "type" variables to let user test a boolean the same way 
+he would in other languages.
 
-The script below is a simple mytest that shows that the best way to use booleans seems to be `[ "$bool" = 'true' ] && echo 'is true' || echo 'is false';`:
+The script below is a simple test that shows that the best way to use booleans seems 
+to be `[ "$bool" = 'true' ] && echo 'is true' || echo 'is false';`:
 
 ```
 #!/bin/bash
@@ -44,12 +47,15 @@ $mytest && echo 'is true' || echo 'is false';
 [ "$mytest" != 'true' ] && echo 'is false' || echo 'is true';
 ```
 
-As wa can see, the `[ "$bool" = 'true' ]` notation is always right and naturally protected against variable expansion.
+As wa can see, the `[ "$bool" = 'true' ]` notation is always right and naturally 
+protected against variable expansion.
 
 Build a stack trace
 -------------------
 
-When developing in *bash*, an interesting feature is to be able to print a stack trace of each calls (like some other languages often do). The peace of script below constructs a string like:
+When developing in *bash*, an interesting feature is to be able to print 
+a stack trace of each calls (like some other languages often do). 
+The piece of script below constructs a string like:
 
 ```
 Stack trace:

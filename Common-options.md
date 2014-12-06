@@ -1,8 +1,10 @@
 The library handles, if you say so, a set of commonly used arguments that enables/disables
-a set of flags or actions commonly used. See the [Scripts Usage](https://github.com/atelierspierrot/piwi-bash-library/wiki/Scripts-Usage) document
+a set of flags or actions commonly used. See the 
+[Scripts Usage](https://github.com/atelierspierrot/piwi-bash-library/wiki/Scripts-Usage) document
 for a coding usage review.
 
-For a full example with custom options, see [the `demo/getopts-test.sh` script](http://github.com/atelierspierrot/piwi-bash-library/blob/master/demo/getopts-test.sh).
+For a full example with custom options, see 
+[the `demo/getopts-test.sh` script](http://github.com/atelierspierrot/piwi-bash-library/blob/master/demo/getopts-test.sh).
 
 
 ## Verbosity, Interactivity, Forcing & Debug
@@ -63,7 +65,8 @@ library inclusion. For example:
 ### Verbosity
 
 The verbosity is managed through the `VERBOSE` constant flag that can be enabled using
-option `--verbose` or its alias `-v`. When it is enabled, it automatically turns OFF the `QUIET` mode ([see below](#quiet)).
+option `--verbose` or its alias `-v`. When it is enabled, it automatically turns OFF the 
+`QUIET` mode ([see below](#quiet)).
 
 To write a string if this mode is enabled, you may use the `verbose_echo` method (or its 
 shortcut alias `verecho`):
@@ -76,7 +79,8 @@ Verbosity is automatically disabled in `QUIET` mode ([see below](#quiet)).
 ### Interactivity
 
 The interactivity is managed through the `INTERACTIVE` constant flag that can be turned
-ON with option `--interactive` or its alias `-i`. When it is enabled, it automatically turns OFF the `FORCED` mode ([see below](#forcing)).
+ON with option `--interactive` or its alias `-i`. When it is enabled, it automatically 
+turns OFF the `FORCED` mode ([see below](#forcing)).
 
 To write a command using the interactive feature, you may use the `interactive_exec` method 
 (or its shortcut alias `iexec`):
@@ -84,7 +88,7 @@ To write a command using the interactive feature, you may use the `interactive_e
     cd my/path
     interactive_exec "rm -f a-file.txt"
 
-When interactivity is enabled, the user will be questionned about the command to run and this
+When interactivity is enabled, the user will be questioned about the command to run and this
 command will only be executed if he answered `yes` to this question (note that the default
 user response is `yes` to keep a normal script usage). If the user respond `n` or `no`, the
 execution will not be done.
@@ -117,7 +121,7 @@ As the *forced* feature is the opposite of the *interactive* one, you may use th
     cd my/path
     interactive_exec "rm -f a-file.txt"
 
-If the *forced* mode is enabled, the command will be executed right now without questionning the user.
+If the *forced* mode is enabled, the command will be executed right now without questioning the user.
 
 No other method is defined to use it but you can simply test it's value writing:
 
@@ -162,10 +166,12 @@ To write a string if `DEBUG` is ENABLED, you may use the `debug_echo` method
 
 **-V** | **--version**
 :   get the script version if available ; you can use the `quiet` option to only have
-	the version number ; by default, this will write the version number, the last commit hash
-	and the last commit date ;
+    the version number ; by default, this will write the version number, the last commit hash
+    and the last commit date ;
 
-See the specific [Man-pages](https://github.com/atelierspierrot/piwi-bash-library/wiki/Help-&-Manpages) and [Versioning & Licensing](https://github.com/atelierspierrot/piwi-bash-library/wiki/Versioning-&-Licensing) documentation for more infos.
+See the specific [Man-pages](https://github.com/atelierspierrot/piwi-bash-library/wiki/Help-&-Manpages) 
+and [Versioning & Licensing](https://github.com/atelierspierrot/piwi-bash-library/wiki/Versioning-&-Licensing) 
+documentation for more information.
 
 
 ## Other useful options

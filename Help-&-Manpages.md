@@ -7,8 +7,8 @@ For a full example, see [the `demo/manpage-test.sh` script](http://github.com/at
 
 Like for any other command (especially GNU ones) it is important to inform user about how
 a command using the library works: the available options and their meanings, the various
-actions featured by the script and other informations as a presentation, the concerned
-files etc. The library can help building these informations in four ways:
+actions featured by the script and other information as a presentation, the concerned
+files etc. The library can help building these information in four ways:
 
 -   it can build a very simple "synopsis" in case of error and displayed using the
     `--usage` option
@@ -18,7 +18,8 @@ files etc. The library can help building these informations in four ways:
 
 The library builds these strings using some variables defined in each script. As long as one
 of these variables is defined, it will be shown in the concerned string. You can create rich
-contents using [tagged strings](https://github.com/atelierspierrot/piwi-bash-library/wiki/Colorized-contents#in-text-tags) for all of these texts.
+contents using [tagged strings](https://github.com/atelierspierrot/piwi-bash-library/wiki/Colorized-contents#in-text-tags) 
+for all of these texts.
 
 
 ## Global variables
@@ -26,7 +27,7 @@ contents using [tagged strings](https://github.com/atelierspierrot/piwi-bash-lib
 The very first thing to do when you use the library in your scripts is to define the variables
 contained in the `SCRIPT_VARS` table. They are used in many ways (for instance in the
 "fallback" system described below). Please refer to the [Documentation](https://github.com/atelierspierrot/piwi-bash-library/blob/master/DOCUMENTATION.md)
-of your library's version for the last variables'list to use.
+of your library's version for the last variables' list to use.
 
     SCRIPT_VARS=(
 
@@ -60,9 +61,9 @@ of your library's version for the last variables'list to use.
 
 The `NAME`, `VERSION` and `DESCRIPTION` variables are important as they will be used in all the
 informational strings. The `DATE` variable MAY be defined, but is not required if you use the 
-[internal versioning system](https://github.com/atelierspierrot/piwi-bash-library/wiki/Versioning-&-Licensing). For each of the informational strings
-described in this document, only the `NAME`, `VERSION` and `DATE` will NEVER be replaced by their
-suffixed equivalent.
+[internal versioning system](https://github.com/atelierspierrot/piwi-bash-library/wiki/Versioning-&-Licensing). 
+For each of the informational strings described in this document, only the `NAME`, `VERSION` 
+and `DATE` will NEVER be replaced by their suffixed equivalent.
 
 
 ### Using library defaults
@@ -162,7 +163,7 @@ terminal.
 ## GNU version string
 
 The library also handles the construction of a "classic" [GNU version string](https://www.gnu.org/prep/standards/html_node/_002d_002dversion.html#g_t_002d_002dversion), with the name and
-version of the script, its license and copyright informations and a random additional string.
+version of the script, its license and copyright information and a random additional string.
 
 To define these strings in your script, you must define each item of the `VERSION_VARS` table:
 
@@ -174,14 +175,14 @@ To define these strings in your script, you must define each item of the `VERSIO
         COPYRIGHT       # copyright info
         LICENSE         # license info specific for "version"
         SOURCES         # sources info (defaults to HOMEPAGE)
-        ADDITIONAL_INFO # a random and free aditionnal information
+        ADDITIONAL_INFO # a random and free additional information
     )
 
 
 ## Samples
 
-Below is the sample of [the `demo/getopts-test.sh`](http://github.com/atelierspierrot/piwi-bash-library/blob/master/demo/getopts-test.sh) manpage ; have a look in the script to
-learn how it is constructed.
+Below is the sample of [the `demo/getopts-test.sh`](http://github.com/atelierspierrot/piwi-bash-library/blob/master/demo/getopts-test.sh) 
+manpage ; have a look in the script to learn how it is constructed.
 
 -   the `--version` option:
 
