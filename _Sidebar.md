@@ -7,7 +7,7 @@
     -   [MANPAGE](https://github.com/piwi/bash-library/blob/master/MANPAGE.md)
     -   [ChangeLog](https://github.com/piwi/bash-library/blob/master/ChangeLog)
 -   [Scripts Usage](https://github.com/piwi/bash-library/wiki/Scripts-Usage)
-    -   [Classic usage](https://github.com/piwi/bash-library/wiki/Scripts-Usage#classic-script-usage)
+    -   [[Classic usage|Scripts-Usage#classic-script-usage]]
     -   [Library implementation](https://github.com/piwi/bash-library/wiki/Scripts-Usage#implementation-in-the-library)
     -   [Full example](https://github.com/piwi/bash-library/wiki/Scripts-Usage#full-example)
 -   [Common options](https://github.com/piwi/bash-library/wiki/Common-options)
