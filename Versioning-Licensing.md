@@ -1,8 +1,8 @@
 This document describes the best practice to build version numbers (for package releases)
-and license informations.
+and license information.
 
-
-## Naming & Versioning
+Naming & Versioning
+-------------------
 
 First of all, a good practice is to **name** your scripts. Giving it a name which describes
 its feature is the first step to a good and useful work (!).
@@ -30,11 +30,11 @@ the default values of the library):
     NAME     ="PiwiBashLibrary"
     VERSION  ="1.0.0"
 
-
-## Licensing
+Licensing
+---------
 
 The library is licensed under the [General Public License version 3.0](http://www.gnu.org/licenses/gpl-3.0.html).
-This means that any script using it MUST be licensed under a [compatible license](http://www.gnu.org/licenses/quick-guide-gplv3.html).
+This means that any (*published*) script using it MUST be licensed under a [compatible license](http://www.gnu.org/licenses/quick-guide-gplv3.html).
 
 ### Informing about your license
 

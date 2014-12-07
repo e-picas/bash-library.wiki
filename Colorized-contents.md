@@ -52,8 +52,8 @@ You can also build a complete string colorized (fully) calling method:
 by text option name, color name for foreground and color name for background, which are all
 optionals.
 
-
-## In-text tags
+In-text tags
+------------
 
 A special method, which may be the most often used, is defined to allow user to write a long
 text with tags and parse it to build a colorized final rendering.

@@ -3,7 +3,8 @@ and a kind of **manpage** for each script, as the manual string of the library i
 
 For a full example, see [the `demo/manpage-test.sh` script](http://github.com/piwi/bash-library/blob/master/demo/manpage-test.sh).
 
-## Presentation
+Presentation
+------------
 
 Like for any other command (especially GNU ones) it is important to inform user about how
 a command using the library works: the available options and their meanings, the various
@@ -18,15 +19,15 @@ files etc. The library can help building these information in four ways:
 
 The library builds these strings using some variables defined in each script. As long as one
 of these variables is defined, it will be shown in the concerned string. You can create rich
-contents using [tagged strings](https://github.com/piwi/bash-library/wiki/Colorized-contents#in-text-tags) 
-for all of these texts.
+contents using [[tagged strings|Colorized-contents#in-text-tags]] for all of these texts.
 
-
-## Global variables
+Global variables
+----------------
 
 The very first thing to do when you use the library in your scripts is to define the variables
 contained in the `SCRIPT_VARS` table. They are used in many ways (for instance in the
-"fallback" system described below). Please refer to the [Documentation](https://github.com/piwi/bash-library/blob/master/DOCUMENTATION.md)
+"fallback" system described below). Please refer to the 
+[Documentation](http://github.com/piwi/bash-library/blob/master/DOCUMENTATION.md)
 of your library's version for the last variables' list to use.
 
     SCRIPT_VARS=(
@@ -59,9 +60,9 @@ of your library's version for the last variables' list to use.
 
 The `NAME`, `VERSION` and `DESCRIPTION` variables are important as they will be used in all the
 informational strings. The `DATE` variable MAY be defined, but is not required if you use the 
-[internal versioning system](https://github.com/piwi/bash-library/wiki/Versioning-&-Licensing). 
-For each of the informational strings described in this document, only the `NAME`, `VERSION` 
-and `DATE` will NEVER be replaced by their suffixed equivalent.
+[[internal versioning system|Versioning-Licensing]]. For each of the informational strings 
+described in this document, only the `NAME`, `VERSION` and `DATE` will NEVER be replaced by 
+their suffixed equivalent.
 
 
 ### Using library defaults
@@ -77,7 +78,7 @@ The library defines some common entries for all the informational strings you ca
 
 ### Library dependency
 
-By default, the manpage of a script will include a `Dependencies` section presenting the
+By default, the *manpage* of a script will include a `Dependencies` section presenting the
 library itself, its version, license and homepage. You can avoid this behavior defining:
 
     MANPAGE_NODEPEDENCY=true
@@ -93,8 +94,8 @@ For instance, usage string uses the `SYNOPSIS_USAGE` variable but will finally u
 In some cases (when the information seems important and relevant) the library will finally use
 its own internal equivalent strings if no other was found.
 
-
-## Synopsis string
+Synopsis string
+---------------
 
 The synopsis is a simple reminder of all available options and arguments, without description,
 the script can accept. It is built using the `SYNOPSIS_ERROR` variable, which defaults to
@@ -102,8 +103,8 @@ the simple `SYNOPSIS`, which itself defaults to the library's `COMMON_SYNOPSIS`.
 
     SYNOPSIS_ERROR # long synopsis used in case of error
 
-
-## Usage string
+Usage string
+------------
 
 The usage information string is constructed using the entries defined in the `USAGE_VARS`
 array and uses the `_USAGE` suffix:
@@ -117,11 +118,11 @@ array and uses the `_USAGE` suffix:
         OPTIONS_USAGE        # options description used only for the "usage" string
     )
 
-
-## Manpage string
+Manpage string
+--------------
 
 These variables are the entries of the `MANPAGE_VARS` array and tries to follow the common
-manpages structure ; they use the `_MANPAGE` suffix:
+*manpages* structure ; they use the `_MANPAGE` suffix:
 
     MANPAGE_VARS=(
         NAME                      # global var
@@ -148,20 +149,21 @@ To define a script description, just write in your script:
     ...";
 
 Doing so for each `MANPAGE_VARS` entries, these values will be used to construct the final
-manpage.
+*manpage*.
 
 If you need to overwrite the full result of the `--man` option, you can define in your script
 the `USAGE` global variable. Doing so, nothing will be added to your string (it replaces the
-whole manpage construction).
+whole *manpage* construction).
 
-NOTE - Please note that the result is NOT a true UNIX manpage but just a string written on
+NOTE - Please note that the result is NOT a true UNIX *manpage* but just a string written on
 terminal.
 
+GNU version string
+------------------
 
-## GNU version string
-
-The library also handles the construction of a "classic" [GNU version string](https://www.gnu.org/prep/standards/html_node/_002d_002dversion.html#g_t_002d_002dversion), with the name and
-version of the script, its license and copyright information and a random additional string.
+The library also handles the construction of a "classic" 
+[GNU version string](http://www.gnu.org/prep/standards/html_node/_002d_002dversion.html#g_t_002d_002dversion), 
+with the name and version of the script, its license and copyright information and a random additional string.
 
 To define these strings in your script, you must define each item of the `VERSION_VARS` table:
 
@@ -176,11 +178,11 @@ To define these strings in your script, you must define each item of the `VERSIO
         ADDITIONAL_INFO # a random and free additional information
     )
 
-
-## Samples
+Samples
+-------
 
 Below is the sample of [the `demo/getopts-test.sh`](http://github.com/piwi/bash-library/blob/master/demo/getopts-test.sh) 
-manpage ; have a look in the script to learn how it is constructed.
+informational strings ; have a look in the script to learn how it is constructed.
 
 -   the `--version` option:
 
@@ -188,7 +190,7 @@ manpage ; have a look in the script to learn how it is constructed.
         An open source day-to-day bash library
         Copyright (c) 2013-2014 Pierre Cassat <http://e-piwi.fr/>
         License GPL-3.0: <http://www.gnu.org/licenses/gpl-3.0.html>
-        Sources & updates: <https://github.com/piwi/bash-library>
+        Sources & updates: <http://github.com/piwi/bash-library>
         This is free software: you are free to change and redistribute it ; there is NO WARRANTY, to the extent permitted by law.
 
 -   the `--usage` option:

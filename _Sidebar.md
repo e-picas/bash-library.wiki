@@ -1,38 +1,39 @@
--   [Home](https://github.com/piwi/bash-library/wiki)
-    -   [Documentation contents](https://github.com/piwi/bash-library/wiki#documentation-contents)
-    -   [Installation](https://github.com/piwi/bash-library/wiki#installation)
-    -   [Usage](https://github.com/piwi/bash-library/wiki#usage)
--   [Last release](https://github.com/piwi/bash-library/releases)
-    -   [DOCUMENTATION](https://github.com/piwi/bash-library/blob/master/DOCUMENTATION.md)
-    -   [MANPAGE](https://github.com/piwi/bash-library/blob/master/MANPAGE.md)
-    -   [ChangeLog](https://github.com/piwi/bash-library/blob/master/ChangeLog)
--   [Scripts Usage](https://github.com/piwi/bash-library/wiki/Scripts-Usage)
+-   [[Home|Home]]
+-   [[Installation & Usage|Installation-Usage]]
+    -   [[Installation|Installation-Usage#installation]]
+    -   [[Usage|Installation-Usage#usage]]
+-   [[Global doc|Global-documentation]]
+-   [Last release](http://github.com/piwi/bash-library/releases)
+    -   [DOCUMENTATION](http://github.com/piwi/bash-library/blob/master/DOCUMENTATION.md)
+    -   [MANPAGE](http://github.com/piwi/bash-library/blob/master/MANPAGE.md)
+    -   [ChangeLog](http://github.com/piwi/bash-library/blob/master/ChangeLog)
+-   [[Scripts Usage|Scripts-Usage]]
     -   [[Classic usage|Scripts-Usage#classic-script-usage]]
-    -   [Library implementation](https://github.com/piwi/bash-library/wiki/Scripts-Usage#implementation-in-the-library)
-    -   [Full example](https://github.com/piwi/bash-library/wiki/Scripts-Usage#full-example)
--   [Common options](https://github.com/piwi/bash-library/wiki/Common-options)
-    -   [Verbosity, interactivity, forcing & debug](https://github.com/piwi/bash-library/wiki/Common-options#verbosity-interactivity-forcing--debug)
-    -   [Manpage & script info](https://github.com/piwi/bash-library/wiki/Common-options#man-page--infos-for-each-script)
-    -   [Other options](https://github.com/piwi/bash-library/wiki/Common-options#other-useful-options)
--   [Help & Manpages](https://github.com/piwi/bash-library/wiki/Help-&-Manpages)
-    -   [Presentation](https://github.com/piwi/bash-library/wiki/Help-&-Manpages#presentation)
-    -   [Global variables](https://github.com/piwi/bash-library/wiki/Help-&-Manpages#global-variables)
-    -   [Synopsis string](https://github.com/piwi/bash-library/wiki/Help-&-Manpages#synopsis-string)
-    -   [Usage string](https://github.com/piwi/bash-library/wiki/Help-&-Manpages#usage-string)
-    -   [Manpage string](https://github.com/piwi/bash-library/wiki/Help-&-Manpages#manpage-string)
-    -   [GNU version string](https://github.com/piwi/bash-library/wiki/Help-&-Manpages#gnu-version-string)
-    -   [Samples](https://github.com/piwi/bash-library/wiki/Help-&-Manpages#samples)
--   [Versioning & licensing](https://github.com/piwi/bash-library/wiki/Versioning-&-Licensing)
-    -   [Naming & versioning](https://github.com/piwi/bash-library/wiki/Versioning-&-Licensing#naming--versioning)
-    -   [Licensing](https://github.com/piwi/bash-library/wiki/Versioning-&-Licensing#licensing)
--   [Scripts Installation](https://github.com/piwi/bash-library/wiki/Scripts-Installation)
-    -   [Presentation](https://github.com/piwi/bash-library/wiki/Scripts-Installation#presentation)
-    -   [How does it work?](https://github.com/piwi/bash-library/wiki/Scripts-Installation#how-does-it-work)
-    -   [Going deeper in the library's stuff](https://github.com/piwi/bash-library/wiki/Scripts-Installation#going-deeper-in-the-librarys-stuff)
--   [Colorized contents](https://github.com/piwi/bash-library/wiki/Colorized-contents)
-    -   [Foreground, background and text options](https://github.com/piwi/bash-library/wiki/Colorized-contents#foreground-background-and-text-options)
-    -   [In-text tags](https://github.com/piwi/bash-library/wiki/Colorized-contents#in-text-tags)
--   [Development](https://github.com/piwi/bash-library/wiki/Development)
-    -   [Coding rules](https://github.com/piwi/bash-library/wiki/Development#coding-rules)
-    -   [Comments for documentation](https://github.com/piwi/bash-library/wiki/Development#comments-for-documentation)
--   [Development notes](https://github.com/piwi/bash-library/wiki/Development-Notes)
+    -   [[Library implementation|Scripts-Usage#implementation-in-the-library]]
+    -   [[Full example|Scripts-Usage#full-example]]
+-   [[Common options|Common-options]]
+    -   [[Verbosity, interactivity, forcing & debug|Common-options#verbosity-interactivity-forcing--debug]]
+    -   [[Manpage & script info|Common-options#man-page--info-for-each-script]]
+    -   [[Other options|Common-options#other-useful-options]]
+-   [[Help & Manpages|Help-Manpages]]
+    -   [[Presentation|Help-Manpages#presentation]]
+    -   [[Global variables|Help-Manpages#global-variables]]
+    -   [[Synopsis string|Help-Manpages#synopsis-string]]
+    -   [[Usage string|Help-Manpages#usage-string]]
+    -   [[Manpage string|Help-Manpages#manpage-string]]
+    -   [[GNU version string|Help-Manpages#gnu-version-string]]
+    -   [[Samples|Help-Manpages#samples]]
+-   [[Versioning & licensing|Versioning-Licensing]]
+    -   [[Naming & versioning|Versioning-Licensing#naming--versioning]]
+    -   [[Licensing|Versioning-Licensing#licensing]]
+-   [[Scripts Installation|Scripts-Installation]]
+    -   [[Presentation|Scripts-Installation#presentation]]
+    -   [[How does it work?|Scripts-Installation#how-does-it-work]]
+    -   [[Going deeper in the library's stuff|Scripts-Installation#going-deeper-in-the-librarys-stuff]]
+-   [[Colorized contents|Colorized-contents]]
+    -   [[Foreground, background and text options|Colorized-contents#foreground-background-and-text-options]]
+    -   [[In-text tags|Colorized-contents#in-text-tags]]
+-   [[Development|Development]]
+    -   [[Coding rules|Development#coding-rules]]
+    -   [[Comments for documentation|Development#comments-for-documentation]]
+-   [[Development notes|Development-Notes]]

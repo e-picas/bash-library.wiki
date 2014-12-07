@@ -1,10 +1,11 @@
-This document explains the global and common usage of command line scripts as hanlded and
+This document explains the global and common usage of command line scripts as handled and
 expected by the library.
 
 For a full example and an help for this tutorial, see 
 [the `demo/getopts-test.sh` script](http://github.com/piwi/bash-library/blob/master/demo/getopts-test.sh).
 
-## Classic script usage
+Classic script usage
+--------------------
 
 The library tries to define the most classic usage of the command line scripts. A global
 overview of this could be:
@@ -25,9 +26,9 @@ distinguish here an installed program and a local script file. In the first case
 just write the program's name, in the second, you may write the full relative path to the
 executed file.
 
-    ~$ mycommand ...
-    OR
-    ~$ ./path/to/mycommand ...
+    mycommand ...
+    # or
+    ./path/to/mycommand ...
 
 The path of the script may exist from you current working directory, or could be stored
 in a directory that is included in the global `$PATH` environment variable, which is usually
@@ -37,17 +38,17 @@ Depending on the system you are running on, you may precede the program name or 
 path calling explicitly the shell binary to use to parse it. On Darwin systems for instance,
 you may run something like:
 
-    ~$ bash path/to/script.sh
-    OR
-    ~$ sh path/to/script.sh
+    bash path/to/script.sh
+    # or
+    sh path/to/script.sh
 
 ### The options
 
 Most of programs or scripts may accept options. An option will, for instance, enable a special
-environment variable (like verbosity), select a new working directory etc. Options can accept
+environment variable (like *verbosity*), select a new working directory etc. Options can accept
 arguments, optional or required, depending on script definitions.
 
-We can here distinguish two types of "options" : the **short options**, also called **flags**,
+We can here distinguish two types of "options": the **short options**, also called **flags**,
 and the **long options**. Most of the time, the short options are just aliases of long
 options, which name will have a real meaning, for quick script's usage.
 
@@ -56,29 +57,34 @@ options, which name will have a real meaning, for quick script's usage.
 A short option is one single letter prefixed by a dash: `-a`. It can accept an argument that
 can be written in three equivalent ways:
 
-    ~$ path/to/script.sh -a argument
-    ~$ path/to/script.sh -a=argument
-    ~$ path/to/script.sh -aargument
+    ./path/to/script.sh -a argument
+    ./path/to/script.sh -a=argument
+    ./path/to/script.sh -aargument
+
+The first notation here (a space separator) is not allowed for optional arguments.
 
 The short options can be grouped in a single string like `-ab` as long as there is no 
 argument inside the group. An argument can be added to the last option of a group.
 
 For instance, the followings are equivalent:
 
-    ~$ path/to/script.sh -a -b=arg -c
-    ~$ path/to/script.sh -ac -b=arg
-    ~$ path/to/script.sh -acb=arg
-    ~$ path/to/script.sh -ab=arg -c
+    ./path/to/script.sh -a -b=arg -c
+    ./path/to/script.sh -ac -b=arg
+    ./path/to/script.sh -acb=arg
+    ./path/to/script.sh -ab=arg -c
 
 The short options are also called "flags" because they are a single letter and they often
-define a simple behaviour, such as rendering the script verbose, quiet, interactive etc.
+define a simple behavior, such as rendering the script *verbose*, *quiet*, *interactive* etc.
 
 #### The long options
 
 A long option is a multi-letters string prefixed by a double-dash: `--my-option`. It can
 accept an argument just like the short options, with the difference that the argument MUST
-be separated from the option name by the equal sign: `--my-option=argument`. The long options
-can NOT be grouped.
+be separated from the option name by the equal sign or the space: `--my-option=argument`.
+
+If a long option accepts an optional argument, the separator must ONLY be the equal sign.
+
+The long options can NOT be grouped.
 
 #### The end of options
 
@@ -92,7 +98,7 @@ arguments and not options' ones.
 For both short and long options accepting an argument, this argument can be surrounded by
 quotes:
 
-    ~$ path/to/script.sh -a "my arg"
+    ./path/to/script.sh -a "my arg"
 
 This is NOT required, except in the case where the argument contains a space or a special
 character (like in the example above). Actually, on certain systems this is not required at 
@@ -107,12 +113,66 @@ represent the "real" things handled by the script's logic while the options are 
 define some special behaviors during this logic. The arguments are just some strings written
 "as is" at the end of the command line. They are NOT required, can be one, two or more.
 
+### The case of a previous command output piped
 
-## Implementation in the library
+It is common to use the [*pipe* method](http://en.wikipedia.org/wiki/Pipeline_%28Unix%29)
+in command line to process a suite of programs. The library proposes a method to get any
+piped content from a previous command to use something like:
 
-### Re-arrangement of script options 
+    echo "my piped content" | ./path/to/script.sh
+
+To get the *piped* content in a script, use the `read_from_pipe()` method which will
+load a caught piped content (if so) in the `SCRIPT_PIPED_INPUT` global variable.
+
+Implementation in the library
+-----------------------------
+
+Working on the library, I first tried to write global specifications about options and
+arguments handling following common usages and facilities. These rules are:
+
+-   options (short or long) and arguments must be mixable (in any order) keeping in mind
+    that the double-dash (`--`) means the end of options (but not of arguments)
+-   of course, an option's argument must be written after its option's name
+-   for short and long options:
+    -   if an argument contains special characters or a space, it must be surrounded
+        between quotes (simples or doubles)
+-   for short options:
+    -   if the argument is required, it can be written just after the option, separated
+        by an equal sign eventually, or as the next argument, separated by a space
+    -   if the argument is optional, it must be written just after the option, separated
+        by an equal sign eventually (no space is allowed as the argument is optional)
+-   for long options:
+    -   if the argument is required, it can be written separated from the option by an
+        equal sign or a space
+    -   if the argument is optional, it must be written separated from the option by an
+        equal sign (no space is allowed as the argument is optional)
+
+### Re-arrangement of script options
+
+The methods described in this section will load script options in the `SCRIPT_OPTS` variable 
+array and the arguments in the `SCRIPT_ARGS` variable array. As it is not possible to reset 
+the global command line positional parameters inside a function, you need to manually redefine 
+them using [the `set` program](http://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html) 
+as shown below. Doing so, you can be safely sure after these lines to have the correct options, 
+loaded with their arguments if so (even if they are multi-words) and the script arguments.
+
+#### From version 2.1.0 (*"-alpha" & next*)
 
 The library can rearrange options and arguments to safely prepare and parse them. To do so, 
+you need to have the new version of [the `getopt` program](http://man.cx/getopt%281%29) 
+and write something like:
+
+    rearrange_script_options_new "$0" "$@"
+    [ -n "$SCRIPT_PARAMS" ] && eval set -- "$SCRIPT_PARAMS"
+
+If your system or the one currently in use does not seem to have the new `getopt`, the
+`rearrange_script_options_new` method will fallback to the old `rearrange_script_options`
+one (see below).
+
+#### The *old way* (before version 2.1.0 and still valid)
+
+In its first version, the library embedded its own re-arrangement system to safely prepare 
+and parse options and arguments. This "old" method is still existing and valid. To use it, 
 you need to write something like:
 
     rearrange_script_options "$@"
@@ -123,20 +183,18 @@ you need to write something like:
     elif [ "${#SCRIPT_OPTS[@]}" -gt 0 ] && [ "${#SCRIPT_ARGS[@]}" -gt 0 ];
         then set -- "${SCRIPT_OPTS[@]}" -- "${SCRIPT_ARGS[@]}";
     fi
+    
+    # or, from version 2.1.0(-xxx) of the library
 
-The `rearrange_script_options` method will load script options in the `SCRIPT_OPTS` variable 
-array and the arguments in the `SCRIPT_ARGS` variable array. As it is not possible to reset the global
-command line positional parameters inside a function, you need to manually redefine them
-using [the `set` program](http://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html) as shown above.
-Doing so, you can be safely sure after these lines to have the correct options, loaded with their arguments 
-if so (even if they are multi-words) and the script arguments.
+    rearrange_script_options "$@"
+    [ -n "$SCRIPT_PARAMS" ] && eval set -- "$SCRIPT_PARAMS"
 
 ### Dealing with arguments
 
 The library defines some methods to get and treat script arguments (global arguments, not
 options' arguments). It defines and uses a new environment variable named `ARGIND` which
 indicates the current argument index, just like `OPTIND` works for options with 
-[`getopts`](http://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html#index-getopts).
+[the `getopts` bash builtin](http://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html#index-getopts).
 
 To get and loop over arguments, you can use the `get_next_argument` method, which will load
 the "next" argument (the first one for a first usage) in the `ARGUMENT` variable and increments
@@ -177,6 +235,8 @@ the script arguments:
 After that, if you want to define and use some custom options, you can write (here for the 
 custom options '-t' and '--test' with arguments):
 
+    # any re-arrangement must come before ...
+
     OPTIND=1
     while getopts "t:${COMMON_OPTIONS_ALLOWED}" OPTION; do
         OPTARG="${OPTARG#=}"
@@ -195,6 +255,13 @@ custom options '-t' and '--test' with arguments):
 
 To get any long option argument, you can use:
 
+    parse_long_option "$OPTARG" "${!OPTIND}"
+
+This will load the long option name in the `LONGOPTNAME` variable, its argument (if so)
+in the `LONGOPTARG` variable and update the `OPTIND` variable if necessary.
+
+If you use a library version less than *2.1.0-alpha*, you must use:
+
     LONGOPTARG="$(get_long_option_arg "$OPTARG")"
 
 
@@ -207,17 +274,70 @@ are used to define known options names. You can use the library `COMMON_OPTIONS_
 and `COMMON_LONG_OPTIONS_ALLOWED` and complete them with your own options, like:
 
     OPTIONS_ALLOWED="t:a${COMMON_OPTIONS_ALLOWED}"
-    LONG_OPTIONS_ALLOWED="test:,${COMMON_LONG_OPTIONS_ALLOWED}"
+    LONG_OPTIONS_ALLOWED="test1:,test2::,${COMMON_LONG_OPTIONS_ALLOWED}"
 
-This way, the `parse_common_options_strict` method will consider the '-t' option as allowed
-but will throw an error with the '-z' option that seems not allowed. It works the same way for
-long options.
+These two variables follow the original [`getopt` program](http://man.cx/getopt%281%29) 
+specifications:
 
+-   the sort options are listed without any separator
+-   the long options are listed separated by coma
+-   when an option waits for a required argument, it is suffixed by one colon
+-   when an option waits for an optional argument, it is suffixed by two colons
 
-## Full example
+In the example above, the `parse_common_options_strict` method will consider the `-t` option as allowed
+but will throw an error with a `-z` option that seems not allowed. It works the same way for
+long options. More, it will throw an error if the `test1` long option does not have an argument 
+(as it required) but not if the `test2` does not (as it optional). It works the same way for short options.
+
+Full example
+------------
+
+### Version 2.1.0 example
 
 Below is a complete example of a script which first re-arrange the command line call and then
 parse the common options throwing an error for unknown options (taken from the `demo/getopts-test.sh`
+test script).
+
+    OPTIONS_ALLOWED="t:a${COMMON_OPTIONS_ALLOWED}"
+    LONG_OPTIONS_ALLOWED="test1:,test2::,${COMMON_LONG_OPTIONS_ALLOWED}"
+
+    rearrange_script_options_new "$0" "$@"
+    [ -n "$SCRIPT_PARAMS" ] && eval set -- "$SCRIPT_PARAMS"
+    
+    parse_common_options_strict "$@"
+    
+    # loop over options
+    OPTIND=1
+    while getopts ":${OPTIONS_ALLOWED}" OPTION; do
+        OPTARG="$(get_option_arg "${OPTARG:-}")"
+        case "$OPTION" in
+
+            # case of long options
+            -)  parse_long_option "$OPTARG" "${!OPTIND}"
+                case "$LONGOPTNAME" in
+                    *) echo " - [${OPTIND}] long option '${LONGOPTNAME}' with arg '${LONGOPTARG}'";;
+                    \?) echo " - [${OPTIND}] unknown long option '${LONGOPTNAME}'";;
+                esac
+                ;;
+
+            # case of short options
+            *) echo " - [${OPTIND}] option '$OPTION' with arg '$OPTARG'";;
+            \?) echo " - [${OPTIND}] unknown option '$OPTION'";;
+
+        esac
+    done
+    
+    # loop over arguments
+    while [[ "$ARGIND" -lt "${#SCRIPT_ARGS[@]}" ]]; do
+        get_next_argument
+        echo " - [${ARGIND}] argument is '$ARGUMENT'"
+    done
+
+
+### "old way" example
+
+Below is a complete example of a script which first re-arrange the command line call and then
+parse the common options throwing an error for unknown options (taken from the `demo/getopts-test-old.sh`
 test script).
 
     OPTIONS_ALLOWED="t:a${COMMON_OPTIONS_ALLOWED}"

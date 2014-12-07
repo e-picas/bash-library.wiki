@@ -1,13 +1,12 @@
 The library handles, if you say so, a set of commonly used arguments that enables/disables
-a set of flags or actions commonly used. See the 
-[Scripts Usage](https://github.com/piwi/bash-library/wiki/Scripts-Usage) document
+a set of flags or actions commonly used. See the [[Scripts Usage|Scripts-Usage]] document
 for a coding usage review.
 
 For a full example with custom options, see 
 [the `demo/getopts-test.sh` script](http://github.com/piwi/bash-library/blob/master/demo/getopts-test.sh).
 
-
-## Verbosity, Interactivity, Forcing & Debug
+Verbosity, Interactivity, Forcing & Debug
+-----------------------------------------
 
 A set of common script options is defined by the library to allow you to let user
 enabled some environment constants or not at each script usage.
@@ -38,7 +37,7 @@ enabled some environment constants or not at each script usage.
 
 These options just enables or disables a constant flag in the environment; to make
 them really "works", you will need to use some of the related functions of the library.
-See the [Global documentation](https://github.com/piwi/bash-library/wiki) to learn more. Keep in mind that **there
+See the [[Global documentation|Global-Documentation]] to learn more. Keep in mind that **there
 is no automation of these flags effects, you have to us the internal methods to make
 them work**.
 
@@ -151,8 +150,8 @@ To write a string if `DEBUG` is ENABLED, you may use the `debug_echo` method
     echo 'this will be seen whatever happens ...'
     debug_echo 'this will only be seen if the DEBUG mode is enabled'
 
-
-## Man-page & infos for each script
+Man-page & info for each script
+-------------------------------
 
 **-h** | **--help**
 :   get a help string about current script ;
@@ -169,12 +168,11 @@ To write a string if `DEBUG` is ENABLED, you may use the `debug_echo` method
     the version number ; by default, this will write the version number, the last commit hash
     and the last commit date ;
 
-See the specific [Man-pages](https://github.com/piwi/bash-library/wiki/Help-&-Manpages) 
-and [Versioning & Licensing](https://github.com/piwi/bash-library/wiki/Versioning-&-Licensing) 
+See the specific [[Man-pages|Help-Manpages]]and [[Versioning & Licensing|Versioning-Licensing]] 
 documentation for more information.
 
-
-## Other useful options
+Other useful options
+--------------------
 
 **-l** | **--log**
 :   set a log filename to replace default

@@ -2,8 +2,8 @@ This document explains how the library can help your scripts to be installed, up
 uninstalled in a system (globally or locally). This feature is an extension of the library
 internal installer you can access calling its internal interface.
 
-
-## Presentation
+Presentation
+------------
 
 The idea here is to allow user to "install" a script in a particular place on his machine
 and to update it when necessary. The library embeds a set of methods to automatize these 
@@ -12,8 +12,8 @@ actions.
 For now, the library needs to work with a GIT hosted repository as it will make a clone in
 its cache directory and install this clone version or use it to update an installed version.
 
-
-## How does it work?
+How does it work?
+-----------------
 
 The library handles the following "actions" to manage a script installation:
 
@@ -73,8 +73,8 @@ The uninstallation consists in removing all files created during installation:
 
     script_uninstall ( path = $HOME/bin/ )
 
-
-## Going deeper in the library's stuff
+Going deeper in the library's stuff
+-----------------------------------
 
 The library will finally have to manage a set of GIT clones in its cache directory. It will
 "clone" them when needed, "pull" the new commits on its working branch when required and
