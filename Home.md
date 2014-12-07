@@ -23,10 +23,6 @@ For a model to use to build your own scripts, use a copy of `demo/dev.sh`.
 For more information about library's usage in your scripts, please see the following
 documentations:
 
--   [[Scripts Usage|Scripts-Usage]] explains how to use the [[Common options|Common-Options]]
-    handled by the library ; the "common options" are defined according to the best practices
-    and usages in *NIX commands
-
 -   [Scripts Usage](https://github.com/piwi/bash-library/wiki/Scripts-Usage) 
     explains how to use the [Common options](https://github.com/piwi/bash-library/wiki/Common-Options)
     handled by the library ; the "common options" are defined according to the best practices
