@@ -19,11 +19,11 @@ documentations:
 
 -   the first to read: [[Installation & Usage|Installation-Usage]]
     explains how to install the library and use it
--   [[Scripts Usage|Scripts-Usage]] explains how to use the [[Common options|Common-Options]]
+-   [[Scripts Usage|Scripts-Usage]] explains how to use the [[Common options|Scripts-common-Options]]
     handled by the library ; the "common options" are defined according to the best practices
     and usages in *NIX commands
--   [[Help & Manpages|Help-Manpages]] explains how to create information strings and manuals 
-    for your scripts ; a special [[Versioning & Licensing|Versioning-Licensing]] documentation 
+-   [[Help & Manpages|Scripts-informational-strings]] explains how to create information strings and manuals 
+    for your scripts ; a special [[Versioning & Licensing|Scripts-versioning-Licensing]] documentation 
     explains the usage of "in-script"'s variables to correctly name and versioned your scripts
 -   [[Colorized Contents|Colorized-Contents]] explains how the library handles the construction 
     of colorized and styled terminal output

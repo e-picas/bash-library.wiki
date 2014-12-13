@@ -60,7 +60,7 @@ of your library's version for the last variables' list to use.
 
 The `NAME`, `VERSION` and `DESCRIPTION` variables are important as they will be used in all the
 informational strings. The `DATE` variable MAY be defined, but is not required if you use the 
-[[internal versioning system|Versioning-Licensing]]. For each of the informational strings 
+[[internal versioning system|Scripts-versioning-Licensing]]. For each of the informational strings 
 described in this document, only the `NAME`, `VERSION` and `DATE` will NEVER be replaced by 
 their suffixed equivalent.
 

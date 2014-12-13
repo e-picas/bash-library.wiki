@@ -4,8 +4,8 @@ expected by the library.
 For a full example and an help for this tutorial, see 
 [the `demo/getopts-test.sh` script](http://github.com/piwi/bash-library/blob/master/demo/getopts-test.sh).
 
-Classic script usage
---------------------
+Classic command line script usage
+---------------------------------
 
 The library tries to define the most classic usage of the command line scripts. A global
 overview of this could be:
