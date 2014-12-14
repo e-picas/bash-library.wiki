@@ -147,16 +147,29 @@ This schema means something like:
 The library also embeds a special "dry-run" mode to control the jobs that *should* run
 but not run them actually.
 
+As explained in the [[Global documentation|Global-documentation#job-control]], the job
+control is handled by the `evaluate` and `execute` library's methods.
+
+The *job control* feature explained here is managed as long as you use one of the 
+following derivative methods:
+
+-   `debug_evaluate` and `debug_exec` which will evaluate/execute the job in "normal" mode, 
+    first write it on screen then evaluate/execute it in "debug" mode 
+    and only write it on screen in "dry-run" mode
+-   `interactive_evaluate` and `interactive_execute` which will do the same as above 
+    except that it will questioned the user about job execution in "interactive" mode ;
+    you can ask to avoid "debug" execution by setting second argument on `false`.
+
 ### Interactivity
 
 The interactivity is managed through the `INTERACTIVE` constant flag that can be turned
 ON with option `--interactive` or its alias `-i`.
 
-To write a job using the interactive feature, you may use the `interactive_exec` method 
+To write a job using the interactive feature, you may use the `interactive_execute` method 
 (or its shortcut alias `iexec`):
 
     cd my/path
-    interactive_exec "rm -f a-file.txt"
+    interactive_execute "rm -f a-file.txt"
 
 When interactivity is enabled, the user will be questioned about the command to run and this
 command will only be executed if he answered `yes` to this question (note that the default
@@ -170,11 +183,11 @@ Interactivity is automatically disabled in `FORCED` mode ([see below](#forcing))
 The force feature is managed through the `FORCED` constant flag that can be turned ON with
 option `--force` or its alias `-f`.
 
-As the *forced* feature is the opposite of the *interactive* one, you may use the `interactive_exec` method 
+As the *forced* feature is the opposite of the *interactive* one, you may use the `interactive_execute` method 
 (or its shortcut alias `iexec`):
 
     cd my/path
-    interactive_exec "rm -f a-file.txt"
+    interactive_execute "rm -f a-file.txt"
 
 If the *forced* mode is enabled, the command will be executed right now without questioning the user.
 
@@ -185,9 +198,14 @@ This mode is automatically disabled in `INTERACTIVE` mode ([see above](#interact
 The *dry-run* mode is handled by variable `DRYRUN` and can be turned ON with the option `--dry-run`.
 
 This mode allows you to show the commands that should be executed but not actually execute
-them. To do so, you must use method `debug_exec`:
+them. To do so, you must use the `debug_execute` or `debug_evaluate` methods:
 
-    debug_exec "rm my-file.txt"
+    debug_execute "rm my-file.txt"
+    # will remove the file in not-dry-run mode
+    # will output in dry-run mode:
+    dry-run >> rm my-file.txt
+
+    debug_evaluate "rm my-file.txt"
     # will remove the file in not-dry-run mode
     # will output in dry-run mode:
     dry-run >> rm my-file.txt
