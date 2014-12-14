@@ -1,6 +1,3 @@
-Piwi-Bash-Library - *the wiki*
-==============================
-
 Welcome to the wiki of the [**piwi-bash-library**](http://github.com/piwi/bash-library/).
 
 For a quick access, you can read the documentation, license  and the *manpage* of last version of the library at: 
