@@ -22,29 +22,56 @@ option `--exec`, its shortcut `-e` is forbidden in this case):
 Coding rules
 ------------
 
+-   all errors must be written to `STDERR`
+-   always return a status and test last job status
+-   indent is 4 spaces, no tab
+-   method names are all lower-case, with words separated by underscores
+-   global variable names are all upper-case, with words separated by underscores
+-   always quote variable values except for integers
+-   always use double-quotes using variable names to allow safe shell expansion
+-   always use simple-quotes using strings to strip shell expansion
+-   for sub-commands, use notation `$(sub command)` (no backticks)
+
+For a first syntax validation, you may run: `bash -n script.sh` or use `set -u` at the top of it.
+
+A very useful validator tool is available online at <http://www.shellcheck.net/>.
+
 ### Methods
 
 By convention, all methods names are written in **lower case**, with underscores to separate
-words if necessary. When a method may construct a string, this string is `echo`es. All methods
+words if necessary. When a method may construct a string, this string is `echo`ed. All methods
 must return an integer status; the classic method's return is `return 0`.
 
-Methods declaration must not begin by the `function` keyword:
+Methods declaration must not begin by the `function` keyword (except when necessary):
 
     mymethod () { ... }           // => YES
     function mymethod () { ... }  // => NO
 
+All methods should validate its arguments and throw an error if one is missing.
+
 ### Variables, Constants
 
-All globals, variables or constants, are declared as:
+All global variables or constants must be declared as:
 
     declare -(r)x(a) MYVAR=...
 
-Constants may use option `-r`, "read-only", and arrays may be declared with option `-a`.
+Constants may use option `-r`, "read-only", and arrays may be declared with option `-a`, "array".
+
+All local variables must be declared as:
+
+    local i=...
 
 ### Multi-line commands or strings
 
 To avoid any error reading the file, any command or string that is written multi-lines may
 escape each line by a trailing `\` and finish with a `;`.
+
+### *vim* modeline
+
+By convention, you can use the default library [*vim modeline*](http://vimdoc.sourceforge.net/htmldoc/options.html#modeline) settings:
+
+    # vim: autoindent tabstop=4 shiftwidth=4 expandtab softtabstop=4 filetype=sh
+
 
 Comments for documentation
 --------------------------

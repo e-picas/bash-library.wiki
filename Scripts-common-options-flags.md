@@ -8,7 +8,7 @@ enabled some environment constants or not at each script usage.
 :   drastically decrease verbosity of the script ; only errors are shown ;
 
 **-x** | **--debug**
-:   drastically increase verbosity of the script ;
+:   drastically increase verbosity of the script ; some actions are written on screen ;
 
 **-i** | **--interactive**
 :   the script will ask confirmation before some actions ;
@@ -16,40 +16,66 @@ enabled some environment constants or not at each script usage.
 **-f** | **--force**
 :   force actions to execute, no confirmation is asked when possible ;
 
-**-d** | **--working-dir** *=path*
-:   redefine the working directory (default is the current directory) ;
-
-**-l** | **--log** *=filename*
-:   redefine a log filename to use ;
-
 **--dry-run**
 :   some commands will be shown but not really executed ;
 
 These options just enables or disables a constant flag in the environment; to make
 them really "works", you will need to use some of the related functions of the library.
-See the [[Global documentation|Global-Documentation]] to learn more. Keep in mind that **there
+See the [[Global documentation|Global-documentation]] to learn more. Keep in mind that **there
 is no automation of these flags effects, you have to us the internal methods to make
 them work**.
 
-### Common behavior
+Common behavior
+---------------
 
 Verbosity, interactivity, forcing and debug are some common bash script options any user may
 already know ... We tried to keep these classic options in the library to let user evolve in
 a known environment.
 
 In the library, these features are handled using simple boolean variables that are all `false`
-by default and can be turned on `true` by a script option (or manually in your script).
+by default and can be turned on (`true`) by a script's option (or manually in your script).
+Each of these flags defines a specific "mode" in which you will run concerned script. A special
+method is defined for each of these modes to enable or disable it, constructed like `XXX_mode()`
+where `XXX` is the name of the flag. Theses methods accept a single boolean or numeric argument:
+
+-   `1` or `true` to turn the mode "on"
+-   `0` or `false` to turn it "off".
 
 The environment variables used by the library are:
 
-    VERBOSE QUIET DEBUG FORCED INTERACTIVE
+    VERBOSE QUIET DEBUG FORCED INTERACTIVE DRYRUN
 
-To enable one of these constants by default in your script, just redefine it after the
-library inclusion. For example:
+To enable one of these modes by default in your script, just call corresponding method.
+For example:
 
     #!/bin/bash
+    
+    # inclusion of the library
     source path/to/piwi-bash-library.sh
-    VERBOSE=true
+    
+    # turn the "verbose" mode "on"
+    verbose_mode 1
+
+To use a flag value you can simply test it's value writing:
+
+    if [ "$FORCED" = 'true' ]; then ...; else ...; fi
+
+Script output level
+-------------------
+
+The **output level** of a script defines the type of information that will be written
+on the terminal. A classic schema of this behavior could be:
+
+    [-] QUIET <= normal => VERBOSE => DEBUG [+]
+
+This schema means something like:
+
+-   the "normal" mode is the default script's output ;
+-   the "verbose" mode must render some additional information to let the user understand
+    what is really running ;
+-   the "debug" mode must render much more additional information to let the user *see*
+    the command running ;
+-   the "quiet" mode must not render anything except errors and necessary information.
 
 ### Verbosity
 
@@ -91,16 +117,42 @@ To write a string if `DEBUG` is ENABLED, you may use the `debug_echo` method
     debug_echo 'this will only be seen if the DEBUG mode is enabled'
 
 A good practice is to write only development usage information in this mode.
+
+A special method called `debug_exec` is designed to write a job before to run it in
+debug mode:
+
+    debug_exec "rm my-file.txt"
+    # will remove the file and not output anything in not debug mode
+    # will output the job and run it in debug mode:
+    rm my-file.txt
+
 This mode automatically enables the `VERBOSE` mode ([see above](#verbose))
 and disables the `QUIET` mode ([see below](#quietness)).
+
+Script job control level
+------------------------
+
+The **job control level** of a script defines the control of the user upon jobs to run.
+A classic schema of this behavior could be:
+
+    [-] FORCED <= normal => INTERACTIVE [+]
+
+This schema means something like:
+
+-   the "normal" mode is the default script's behavior ; some confirmations can be asked to
+    user for some jobs when necessary ;
+-   the "interactive" mode must try to systematize user's confirmation for jobs to run ;
+-   the "forced" mode must try to never ask for user confirmation.
+
+The library also embeds a special "dry-run" mode to control the jobs that *should* run
+but not run them actually.
 
 ### Interactivity
 
 The interactivity is managed through the `INTERACTIVE` constant flag that can be turned
-ON with option `--interactive` or its alias `-i`. When it is enabled, it automatically 
-turns OFF the `FORCED` mode ([see below](#forcing)).
+ON with option `--interactive` or its alias `-i`.
 
-To write a command using the interactive feature, you may use the `interactive_exec` method 
+To write a job using the interactive feature, you may use the `interactive_exec` method 
 (or its shortcut alias `iexec`):
 
     cd my/path
@@ -115,9 +167,8 @@ Interactivity is automatically disabled in `FORCED` mode ([see below](#forcing))
 
 ### Forcing
 
-The *force* feature is managed through the `FORCED` constant flag that can be turned ON with
-option `--force` or its alias `-f`. When it is enabled, it automatically turns OFF the `INTERACTIVE` mode 
-([see above](#interactivity)).
+The force feature is managed through the `FORCED` constant flag that can be turned ON with
+option `--force` or its alias `-f`.
 
 As the *forced* feature is the opposite of the *interactive* one, you may use the `interactive_exec` method 
 (or its shortcut alias `iexec`):
@@ -126,10 +177,6 @@ As the *forced* feature is the opposite of the *interactive* one, you may use th
     interactive_exec "rm -f a-file.txt"
 
 If the *forced* mode is enabled, the command will be executed right now without questioning the user.
-
-No other method is defined to use it but you can simply test it's value writing:
-
-    if [ "$FORCED" = 'true' ]; then ...; else ...; fi
 
 This mode is automatically disabled in `INTERACTIVE` mode ([see above](#interactivity)).
 
@@ -141,7 +188,9 @@ This mode allows you to show the commands that should be executed but not actual
 them. To do so, you must use method `debug_exec`:
 
     debug_exec "rm my-file.txt"
-    // will remove the file in not-dry-run mode
-    // will output in dry-run mode:
+    # will remove the file in not-dry-run mode
+    # will output in dry-run mode:
     dry-run >> rm my-file.txt
 
+This mode automatically disables other *job control* mode: a "dry-run" is always the "normal" behavior
+of the script.
