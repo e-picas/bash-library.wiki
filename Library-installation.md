@@ -9,9 +9,9 @@ You can install the package in many ways explained below ; the best practice is 
 
 ### Classic installation
 
-Once you have downloaded or cloned the package sources, just copy the `src/piwi-bash-library.sh`
+Once you have downloaded or cloned the package sources, just copy the `bin/piwi-bash-library.sh`
 file to your project directory and begin to use it ... We recommend to also copy the library's
-*manpage* `src/piwi-bash-library.man` in the same directory.
+*manpage* `man/piwi-bash-library.man` in the same directory.
 
 For a global usage on your machine, you can copy the library in your `bin/` directory.
 
@@ -21,7 +21,8 @@ A direct and complete installation, including downloading sources, could be:
 
     wget --no-check-certificate http://github.com/piwi/bash-library/archive/master.tar.gz
     tar -xvf master.tar.gz
-    cp piwi-bash-library-master/src/piwi-bash-library.* path/to/your/project/bin/
+    cp piwi-bash-library-master/bin/piwi-bash-library.sh path/to/your/project/bin/
+    cp piwi-bash-library-master/man/piwi-bash-library.man path/to/your/project/bin/
     chmod a+x path/to/your/project/bin/piwi-bash-library.sh
     man path/to/your/project/bin/piwi-bash-library.man
 
@@ -57,5 +58,5 @@ A direct and complete installation, including downloading sources, could be:
 
     wget --no-check-certificate http://github.com/piwi/bash-library/archive/master.tar.gz
     tar -xvf master.tar.gz
-    ./piwi-bash-library-master/src/piwi-bash-library.sh install
+    ./piwi-bash-library-master/bin/piwi-bash-library.sh install
 
