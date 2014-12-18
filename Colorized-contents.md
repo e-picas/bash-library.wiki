@@ -7,7 +7,8 @@ You can test colors rendering in your terminal using
 [the `demo/colors-rendering-benchmark.sh` script](http://github.com/piwi/bash-library/blob/master/demo/colors-rendering-benchmark.sh).
 
 
-## Foreground, background and text options
+Foreground, background and text options
+---------------------------------------
 
 ### Terminal colors
 

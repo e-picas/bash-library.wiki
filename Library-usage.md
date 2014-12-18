@@ -25,7 +25,8 @@ This way, if the library was not found, your script will end with an error and w
     ######################################################################
 
 
-### Internal Methods & Variables
+Internal Methods & Variables
+----------------------------
 
 A full list of the current library methods and defined variables can be constructed
 parsing the library file itself using `documentation` action of the 
@@ -49,7 +50,8 @@ The documentation output follows some simple rules:
 
 The last version of the documentation [is available in the repository](http://github.com/piwi/bash-library/blob/master/DOCUMENTATION.md).
 
-### Script Methods & Variables
+Script Methods & Variables
+--------------------------
 
 When using the library, you can overwrite any method by defining it again after having
 sourced the library. This way, your implementation will be used by bash.

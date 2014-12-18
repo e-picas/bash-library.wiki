@@ -7,7 +7,8 @@ files in concerned directory:
 You can install the package in many ways explained below ; the best practice is to use
 **the internal interface** as it presents facilities to update the library.
 
-### Classic installation
+Classic installation
+--------------------
 
 Once you have downloaded or cloned the package sources, just copy the `bin/piwi-bash-library.sh`
 file to your project directory and begin to use it ... We recommend to also copy the library's
@@ -26,15 +27,8 @@ A direct and complete installation, including downloading sources, could be:
     chmod a+x path/to/your/project/bin/piwi-bash-library.sh
     man path/to/your/project/bin/piwi-bash-library.man
 
-### Composer install
-
-If you are a [Composer](http://getcomposer.org/) user, you can add to your package requirements:
-
-    "piwi/bash-library": "1.*"
-
-The library will automatically be added in your package's `bin` directory.
-
-### Internal interface
+Internal interface
+------------------
 
 The library embeds an internal interface to manage (install/update/uninstall) the library
 itself locally or globally. To use it, run:
@@ -48,7 +42,7 @@ For a developer user installation, you can use the `--preset=full` option which 
 the following files:
 
 -   `piwi-bash-library-DOC.md` : the development documentation of your current library
--   `piwi-bash-library-README.md` : a copy of the "README" file of the package
+-   `piwi-bash-library-README.md` : a copy of the global "README.md" file of the package
 
 It is sometimes useful to include the library file to your project and manage it manually
 under version control. The interface will handle the installation and update of the library
