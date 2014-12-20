@@ -3,7 +3,7 @@ a set of flags or actions commonly used. See the [[Scripts usage|Scripts-usage]]
 for a coding usage review.
 
 For a full example with custom options, see 
-[the `demo/getopts-test.sh` script](http://github.com/piwi/bash-library/blob/master/demo/getopts-test.sh).
+[the `samples/getopts-test.sh` script](http://github.com/piwi/bash-library/blob/master/samples/getopts-test.sh).
 
 The following "common" options are proposed for scripts using the library (and allowing their usage):
 

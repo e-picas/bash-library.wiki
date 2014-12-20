@@ -2,12 +2,12 @@ To use the library in a bash script, just `source` it at the top of your code or
 call of its methods or variables:
 
     #!/bin/bash
-    source path/to/piwi-bash-library.sh
+    source path/to/piwi-bash-library.bash
     ...
 
 For a complete loading writing an error if the library is not found (if it is a requirement), use the following:
 
-    LIBFILE="path/to/piwi-bash-library.sh"
+    LIBFILE="path/to/piwi-bash-library.bash"
     if [ -f "${LIBFILE}" ]; then source "${LIBFILE}"; else
         PADDER=$(printf '%0.1s' "#"{1..1000})
         printf "\n### %*.*s\n    %s\n    %s\n%*.*s\n\n" 0 $(($(tput cols)-4)) "ERROR! ${PADDER}" \
@@ -20,7 +20,7 @@ For a complete loading writing an error if the library is not found (if it is a 
 This way, if the library was not found, your script will end with an error and write:
 
     ### ERROR! ###########################################################
-        Unable to find required library file 'path/to/piwi-bash-library.sh'!
+        Unable to find required library file 'path/to/piwi-bash-library.bash'!
         Sent in 'current-file.sh' line '0' by 'username' - pwd is '...'
     ######################################################################
 

@@ -51,7 +51,7 @@ For example:
     #!/bin/bash
     
     # inclusion of the library
-    source path/to/piwi-bash-library.sh
+    source path/to/piwi-bash-library.bash
     
     # turn the "verbose" mode "on"
     verbose_mode 1

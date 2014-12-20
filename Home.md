@@ -29,18 +29,18 @@ documentations:
     and well-documented scripts.
 
 Some test scripts (not required to use the library) are defined in 
-[the `demo/` directory](http://github.com/piwi/bash-library/tree/master/demo).
+[the `samples/` directory](http://github.com/piwi/bash-library/tree/master/samples).
 
-For a full example, you can begin running the `demo/test.sh` script:
+For a full example, you can begin running the `samples/test.sh` script:
 
     cd path/to/library/
-    ./demo/test.sh
+    ./samples/test.sh
     # or, to get help:
-    ./demo/test.sh --help
+    ./samples/test.sh --help
 
-To build your own scripts using the library, use a copy of `demo/dev.sh` model:
+To build your own scripts using the library, use a copy of `samples/dev.sh` model:
 
-    cp path/to/library/demo/dev.sh path/to/your/script.sh
+    cp path/to/library/samples/dev.sh path/to/your/script.sh
 
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT",
 "RECOMMENDED", "MAY", and "OPTIONAL" in the documentation are to be interpreted as described

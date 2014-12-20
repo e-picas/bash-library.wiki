@@ -1,7 +1,7 @@
 The library can construct a **usage** string to quickly inform user about a script "how-to"
 and a kind of **manpage** for each script, as the manual string of the library itself.
 
-For a full example, see [the `demo/manpage-test.sh` script](http://github.com/piwi/bash-library/blob/master/demo/manpage-test.sh).
+For a full example, see [the `samples/manpage-test.sh` script](http://github.com/piwi/bash-library/blob/master/samples/manpage-test.sh).
 
 Presentation
 ------------

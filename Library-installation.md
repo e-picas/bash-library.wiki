@@ -1,7 +1,7 @@
 Installing the library in your system or a local package directory means to copy at least two
 files in concerned directory:
 
--   `piwi-bash-library.sh` : the library source itself
+-   `piwi-bash-library.bash` : the library source itself
 -   `piwi-bash-library.man` : the manual page of the library
 
 You can install the package in many ways explained below ; the best practice is to use
@@ -10,7 +10,7 @@ You can install the package in many ways explained below ; the best practice is 
 Classic installation
 --------------------
 
-Once you have downloaded or cloned the package sources, just copy the `bin/piwi-bash-library.sh`
+Once you have downloaded or cloned the package sources, just copy the `bin/piwi-bash-library.bash`
 file to your project directory and begin to use it ... We recommend to also copy the library's
 *manpage* `man/piwi-bash-library.man` in the same directory.
 
@@ -22,9 +22,9 @@ A direct and complete installation, including downloading sources, could be:
 
     wget --no-check-certificate http://github.com/piwi/bash-library/archive/master.tar.gz
     tar -xvf master.tar.gz
-    cp piwi-bash-library-master/bin/piwi-bash-library.sh path/to/your/project/bin/
+    cp piwi-bash-library-master/bin/piwi-bash-library.bash path/to/your/project/bin/
     cp piwi-bash-library-master/man/piwi-bash-library.man path/to/your/project/bin/
-    chmod a+x path/to/your/project/bin/piwi-bash-library.sh
+    chmod a+x path/to/your/project/bin/piwi-bash-library.bash
     man path/to/your/project/bin/piwi-bash-library.man
 
 Internal interface
@@ -33,7 +33,7 @@ Internal interface
 The library embeds an internal interface to manage (install/update/uninstall) the library
 itself locally or globally. To use it, run:
 
-    path/to/piwi-bash-library.sh help
+    path/to/piwi-bash-library.bash help
 
 You can specify the path to install the library with the `--target=PATH` option. By Default, it
 will be installed in your `$HOME/bin/` directory.
@@ -52,5 +52,5 @@ A direct and complete installation, including downloading sources, could be:
 
     wget --no-check-certificate http://github.com/piwi/bash-library/archive/master.tar.gz
     tar -xvf master.tar.gz
-    ./piwi-bash-library-master/bin/piwi-bash-library.sh install
+    ./piwi-bash-library-master/bin/piwi-bash-library.bash install
 

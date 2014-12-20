@@ -83,7 +83,7 @@ Search about library's installation
 
 Basic files to install are:
 
-    piwi-bash-library.sh            (bin/piwi-bash-library.sh)
+    piwi-bash-library.bash          (bin/piwi-bash-library.bash)
     piwi-bash-library.man           (man/piwi-bash-library.man)
     piwi-bash-library.url           (man/piwi-bash-library.url)
 
@@ -91,15 +91,16 @@ and optionally:
 
     piwi-bash-library-DOC.md        (DOCUMENTATION.md)
     piwi-bash-library-README.md     (README.md)
-    samples/                        (demo/)
+    samples/                        (samples/)
 
 ### Global installation
 
 -   see <http://en.wikipedia.org/wiki/Unix_filesystem>
 -   see <http://en.wikipedia.org/wiki/Man_page>
 
+
     /usr/lib/piwi-bash-library/ ...
-    /usr/bin/piwi-bash-library -> /usr/lib/piwi-bash-library/piwi-bash-library.sh
+    /usr/bin/piwi-bash-library -> /usr/lib/piwi-bash-library/piwi-bash-library.bash
     /usr/share/man/man3/piwi-bash-library.3 -> /usr/lib/piwi-bash-library/piwi-bash-library.man
 
 An install script could be:
@@ -107,11 +108,11 @@ An install script could be:
     PBL_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
     PREFIX=/usr/
     mkdir -p "$PREFIX/"{lib/piwi-bash-library,bin,share/man/{man3,web}}
-    cp "$PBL_ROOT/bin/piwi-bash-library.sh" "$PREFIX/lib/piwi-bash-library/"
+    cp "$PBL_ROOT/bin/piwi-bash-library.bash" "$PREFIX/lib/piwi-bash-library/"
     cp "$PBL_ROOT/man/piwi-bash-library.man" "$PREFIX/lib/piwi-bash-library/"
     cp "$PBL_ROOT/man/piwi-bash-library.url" "$PREFIX/lib/piwi-bash-library/"
-    ln -s "$PREFIX/lib/piwi-bash-library/piwi-bash-library.sh" "$PREFIX/bin/piwi-bash-library"
-    chmod a+x "$PREFIX/lib/piwi-bash-library/piwi-bash-library.sh" "$PREFIX/bin/piwi-bash-library"
+    ln -s "$PREFIX/lib/piwi-bash-library/piwi-bash-library.bash" "$PREFIX/bin/piwi-bash-library"
+    chmod a+x "$PREFIX/lib/piwi-bash-library/piwi-bash-library.bash" "$PREFIX/bin/piwi-bash-library"
     ln -s "$PREFIX/lib/piwi-bash-library/piwi-bash-library.man" "$PREFIX/share/man/man3/piwi-bash-library.3"
     ln -s "$PREFIX/lib/piwi-bash-library/piwi-bash-library.url" "$PREFIX/share/man/web/"
 
@@ -128,18 +129,18 @@ and optionally:
 
 If the project has a `bin` directory:
 
-    root-dir/bin/piwi-bash-library -> root-dir/piwi-bash-library/piwi-bash-library.sh
+    root-dir/bin/piwi-bash-library -> root-dir/piwi-bash-library/piwi-bash-library.bash
 
 An install script could be:
 
     PBL_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
     PREFIX=[>> PROJECT ROOT DIR <<]
     mkdir -p "$PREFIX/piwi-bash-library"
-    cp "$PBL_ROOT/bin/piwi-bash-library.sh" "$PREFIX/piwi-bash-library/"
+    cp "$PBL_ROOT/bin/piwi-bash-library.bash" "$PREFIX/piwi-bash-library/"
     cp "$PBL_ROOT/man/piwi-bash-library.man" "$PREFIX/piwi-bash-library/"
     cp "$PBL_ROOT/man/piwi-bash-library.url" "$PREFIX/piwi-bash-library/"
-    chmod a+x "$PREFIX/piwi-bash-library/piwi-bash-library.sh"
-    [ -d "$PREFIX/bin" ] && ln -s "$PREFIX/piwi-bash-library/piwi-bash-library.sh" "$PREFIX/bin/piwi-bash-library"
+    chmod a+x "$PREFIX/piwi-bash-library/piwi-bash-library.bash"
+    [ -d "$PREFIX/bin" ] && ln -s "$PREFIX/piwi-bash-library/piwi-bash-library.bash" "$PREFIX/bin/piwi-bash-library"
 
 and optionally:
 

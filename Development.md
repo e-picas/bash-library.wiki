@@ -9,14 +9,14 @@ When you search a variable value or want to test a method, you can use the speci
 option of the library to ask it to do nothing but load its environment and execute the
 argument:
 
-    ./bin/piwi-bash-library.sh --exec 'echo "${SCRIPT_VARS[*]}"'
+    ./bin/piwi-bash-library.bash --exec 'echo "${SCRIPT_VARS[*]}"'
     # and
-    ./bin/piwi-bash-library.sh -e 'string_to_lower "MLKJ"' ;
+    ./bin/piwi-bash-library.bash -e 'string_to_lower "MLKJ"' ;
 
 You can also write the evaluated string and load it through a pipe (you MUST use the long
 option `--exec`, its shortcut `-e` is forbidden in this case):
 
-    cat test.sh | ./bin/piwi-bash-library.sh --exec
+    cat test.sh | ./bin/piwi-bash-library.bash --exec
 
 
 Coding rules

@@ -2,7 +2,7 @@ This document explains the global and common usage of command line scripts as ha
 expected by the library.
 
 For a full example and an help for this tutorial, see 
-[the `demo/getopts-test.sh` script](http://github.com/piwi/bash-library/blob/master/demo/getopts-test.sh).
+[the `samples/getopts-test.sh` script](http://github.com/piwi/bash-library/blob/master/samples/getopts-test.sh).
 
 Classic command line script usage
 ---------------------------------
@@ -229,7 +229,7 @@ To use common options in a script, just call the `parse_common_options` method p
 the script arguments:
 
     #!/bin/bash
-    source path/to/piwi-bash-library.sh
+    source path/to/piwi-bash-library.bash
     parse_common_options "$@"
 
 After that, if you want to define and use some custom options, you can write (here for the 
@@ -295,7 +295,7 @@ Full example
 ### Version 2.1.0 example
 
 Below is a complete example of a script which first re-arrange the command line call and then
-parse the common options throwing an error for unknown options (taken from the `demo/getopts-test.sh`
+parse the common options throwing an error for unknown options (taken from the `samples/getopts-test.sh`
 test script).
 
     OPTIONS_ALLOWED="t:a${COMMON_OPTIONS_ALLOWED}"
@@ -337,7 +337,7 @@ test script).
 ### "old way" example
 
 Below is a complete example of a script which first re-arrange the command line call and then
-parse the common options throwing an error for unknown options (taken from the `demo/getopts-test-old.sh`
+parse the common options throwing an error for unknown options (taken from the `samples/getopts-test-old.sh`
 test script).
 
     OPTIONS_ALLOWED="t:a${COMMON_OPTIONS_ALLOWED}"
