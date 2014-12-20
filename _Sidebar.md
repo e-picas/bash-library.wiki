@@ -6,7 +6,7 @@
 -   [[Usage|Library-usage]]
 -   [Last release](http://github.com/piwi/bash-library/releases)
     -   [DOCUMENTATION](http://github.com/piwi/bash-library/blob/master/DOCUMENTATION.md)
-    -   [MANPAGE](http://github.com/piwi/bash-library/blob/master/MANPAGE.md)
+    -   [MANPAGE](http://github.com/piwi/bash-library/blob/master/man/MANPAGE.md)
     -   [ChangeLog](http://github.com/piwi/bash-library/blob/master/ChangeLog)
 -   [[Global doc|Global-documentation]]
     -   [[Colorized contents|Colorized-contents]]

@@ -3,7 +3,7 @@ Welcome to the wiki of the [**piwi-bash-library**](http://github.com/piwi/bash-l
 For a quick access, you can read the documentation, license  and the *manpage* of last version of the library at: 
 
 -   [DOCUMENTATION.md](http://github.com/piwi/bash-library/blob/master/DOCUMENTATION.md) 
--   [MANPAGE.md](http://github.com/piwi/bash-library/blob/master/MANPAGE.md)
+-   [MANPAGE.md](http://github.com/piwi/bash-library/blob/master/man/MANPAGE.md)
 -   [LICENSE](http://github.com/piwi/bash-library/blob/master/LICENSE).
 
 For more information about library installation and first usage, please see the following

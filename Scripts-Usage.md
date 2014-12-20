@@ -156,7 +156,7 @@ them using [the `set` program](http://www.gnu.org/software/bash/manual/html_node
 as shown below. Doing so, you can be safely sure after these lines to have the correct options, 
 loaded with their arguments if so (even if they are multi-words) and the script arguments.
 
-#### From version 2.1.0 (*"-alpha" & next*)
+#### New version
 
 The library can rearrange options and arguments to safely prepare and parse them. To do so, 
 you need to have the new version of [the `getopt` program](http://man.cx/getopt%281%29) 
@@ -169,7 +169,7 @@ If your system or the one currently in use does not seem to have the new `getopt
 `rearrange_script_options_new` method will fallback to the old `rearrange_script_options`
 one (see below).
 
-#### The *old way* (before version 2.1.0 and still valid)
+#### The *old way* (atelierspierrot/piwi-bash-library and still valid)
 
 In its first version, the library embedded its own re-arrangement system to safely prepare 
 and parse options and arguments. This "old" method is still existing and valid. To use it, 
@@ -292,7 +292,7 @@ long options. More, it will throw an error if the `test1` long option does not h
 Full example
 ------------
 
-### Version 2.1.0 example
+### New way example
 
 Below is a complete example of a script which first re-arrange the command line call and then
 parse the common options throwing an error for unknown options (taken from the `samples/getopts-test.sh`
