@@ -162,8 +162,10 @@ The library can rearrange options and arguments to safely prepare and parse them
 you need to have the new version of [the `getopt` program](http://man.cx/getopt%281%29) 
 and write something like:
 
-    rearrange_script_options_new "$0" "$@"
-    [ -n "$SCRIPT_PARAMS" ] && eval set -- "$SCRIPT_PARAMS"
+```bash
+rearrange_script_options_new "$0" "$@"
+[ -n "$SCRIPT_PARAMS" ] && eval set -- "$SCRIPT_PARAMS"
+```
 
 If your system or the one currently in use does not seem to have the new `getopt`, the
 `rearrange_script_options_new` method will fallback to the old `rearrange_script_options`
@@ -175,19 +177,21 @@ In its first version, the library embedded its own re-arrangement system to safe
 and parse options and arguments. This "old" method is still existing and valid. To use it, 
 you need to write something like:
 
-    rearrange_script_options "$@"
-    if [ "${#SCRIPT_OPTS[@]}" -gt 0 ] && [ "${#SCRIPT_ARGS[@]}" -eq 0 ];
-        then set -- "${SCRIPT_OPTS[@]}";
-    elif [ "${#SCRIPT_OPTS[@]}" -eq 0 ] && [ "${#SCRIPT_ARGS[@]}" -gt 0 ];
-        then set -- "${SCRIPT_ARGS[@]}";
-    elif [ "${#SCRIPT_OPTS[@]}" -gt 0 ] && [ "${#SCRIPT_ARGS[@]}" -gt 0 ];
-        then set -- "${SCRIPT_OPTS[@]}" -- "${SCRIPT_ARGS[@]}";
-    fi
-    
-    # or, from version 2.1.0(-xxx) of the library
+```bash
+rearrange_script_options "$@"
+if [ "${#SCRIPT_OPTS[@]}" -gt 0 ] && [ "${#SCRIPT_ARGS[@]}" -eq 0 ];
+    then set -- "${SCRIPT_OPTS[@]}";
+elif [ "${#SCRIPT_OPTS[@]}" -eq 0 ] && [ "${#SCRIPT_ARGS[@]}" -gt 0 ];
+    then set -- "${SCRIPT_ARGS[@]}";
+elif [ "${#SCRIPT_OPTS[@]}" -gt 0 ] && [ "${#SCRIPT_ARGS[@]}" -gt 0 ];
+    then set -- "${SCRIPT_OPTS[@]}" -- "${SCRIPT_ARGS[@]}";
+fi
 
-    rearrange_script_options "$@"
-    [ -n "$SCRIPT_PARAMS" ] && eval set -- "$SCRIPT_PARAMS"
+# or, from version 2.1.0(-xxx) of the library
+
+rearrange_script_options "$@"
+[ -n "$SCRIPT_PARAMS" ] && eval set -- "$SCRIPT_PARAMS"
+```
 
 ### Dealing with arguments
 
