@@ -200,70 +200,102 @@ To get and loop over arguments, you can use the `get_next_argument` method, whic
 the "next" argument (the first one for a first usage) in the `ARGUMENT` variable and increments
 `ARGIND` by one:
 
-    # initially
-    echo $ARGIND
-    0
-    echo $ARGUMENT
-    ''
+```bash
+# initially
+echo $ARGIND
+0
+echo $ARGUMENT
+''
 
-    # first usage
-    get_next_argument
-    echo $ARGIND
-    1
-    echo $ARGUMENT
-    first-arg
+# first usage
+get_next_argument
+echo $ARGIND
+1
+echo $ARGUMENT
+first-arg
 
-    # then, while a next argument is available
-    get_next_argument
-    echo $ARGIND
-    n+1
-    echo $ARGUMENT
-    n-arg
+# then, while a next argument is available
+get_next_argument
+echo $ARGIND
+n+1
+echo $ARGUMENT
+n-arg
+```
 
 For facility, a `get_last_argument` method is defined to get the last one directly. The `ARGIND`
 indexer is not concerned.
+
+On the same model as the internal [`getopts` method](http://ss64.com/bash/getopts.html), the library
+defines a `getargs` method which allows the following `while` loop usage:
+
+```bash
+while getargs MYARG; do
+    # inside the loop, the `MYARG` variable will contain current argument value
+    # and the `ARGIND` will contain current argument index
+    echo "> current argument is ${MYARG} with index ${ARGIND}"
+done
+```
+
+For instance, if your script is based on positional arguments, you can write something like:
+
+```bash
+while getargs MYARG; do
+    # in the loop, ARGIND is the current argument index + 1 (next argument index)
+    case $ARGIND in
+        2) write here what to do with first argument with value $MYARG ;;
+        3) write here what to do with second argument with value $MYARG ;;
+    esac
+done
+```
 
 ### Usage of common options
 
 To use common options in a script, just call the `parse_common_options` method passing it
 the script arguments:
 
-    #!/bin/bash
-    source path/to/piwi-bash-library.bash
-    parse_common_options "$@"
+```bash
+#!/bin/bash
+source path/to/piwi-bash-library.bash
+parse_common_options "$@"
+```
 
 After that, if you want to define and use some custom options, you can write (here for the 
 custom options '-t' and '--test' with arguments):
 
-    # any re-arrangement must come before ...
+```bash
+# any re-arrangement must come before ...
 
-    OPTIND=1
-    while getopts "t:${COMMON_OPTIONS_ALLOWED}" OPTION; do
-        OPTARG="${OPTARG#=}"
-        case "$OPTION" in
-            t) 
-                # your script for option 't' with argument $OPTARG
-                ;;
-            -) case "$OPTARG" in
-                test) 
-                    # your script for option 'test' with argument "${OPTARG#*=}"
-                    ;;
-                esac
+OPTIND=1
+while getopts "t:${COMMON_OPTIONS_ALLOWED}" OPTION; do
+    OPTARG="${OPTARG#=}"
+    case "$OPTION" in
+        t) 
+            # your script for option 't' with argument $OPTARG
             ;;
-        esac
-    done
+        -) case "$OPTARG" in
+            test) 
+                # your script for option 'test' with argument "${OPTARG#*=}"
+                ;;
+            esac
+        ;;
+    esac
+done
+```
 
 To get any long option argument, you can use:
 
-    parse_long_option "$OPTARG" "${!OPTIND}"
+```bash
+parse_long_option "$OPTARG" "${!OPTIND}"
+```
 
 This will load the long option name in the `LONGOPTNAME` variable, its argument (if so)
 in the `LONGOPTARG` variable and update the `OPTIND` variable if necessary.
 
 If you use a library version less than *2.1.0-alpha*, you must use:
 
-    LONGOPTARG="$(get_long_option_arg "$OPTARG")"
-
+```bash
+LONGOPTARG="$(get_long_option_arg "$OPTARG")"
+```
 
 ### Options parsing and error reporting
 
@@ -273,8 +305,10 @@ define both `OPTIONS_ALLOWED` and `LONG_OPTIONS_ALLOWED` strings in your script 
 are used to define known options names. You can use the library `COMMON_OPTIONS_ALLOWED`
 and `COMMON_LONG_OPTIONS_ALLOWED` and complete them with your own options, like:
 
-    OPTIONS_ALLOWED="t:a${COMMON_OPTIONS_ALLOWED}"
-    LONG_OPTIONS_ALLOWED="test1:,test2::,${COMMON_LONG_OPTIONS_ALLOWED}"
+```bash
+OPTIONS_ALLOWED="t:a${COMMON_OPTIONS_ALLOWED}"
+LONG_OPTIONS_ALLOWED="test1:,test2::,${COMMON_LONG_OPTIONS_ALLOWED}"
+```
 
 These two variables follow the original [`getopt` program](http://man.cx/getopt%281%29) 
 specifications:
@@ -298,40 +332,42 @@ Below is a complete example of a script which first re-arrange the command line 
 parse the common options throwing an error for unknown options (taken from the `samples/getopts-test.sh`
 test script).
 
-    OPTIONS_ALLOWED="t:a${COMMON_OPTIONS_ALLOWED}"
-    LONG_OPTIONS_ALLOWED="test1:,test2::,${COMMON_LONG_OPTIONS_ALLOWED}"
+```bash
+OPTIONS_ALLOWED="t:a${COMMON_OPTIONS_ALLOWED}"
+LONG_OPTIONS_ALLOWED="test1:,test2::,${COMMON_LONG_OPTIONS_ALLOWED}"
 
-    rearrange_script_options_new "$0" "$@"
-    [ -n "$SCRIPT_PARAMS" ] && eval set -- "$SCRIPT_PARAMS"
-    
-    parse_common_options_strict "$@"
-    
-    # loop over options
-    OPTIND=1
-    while getopts ":${OPTIONS_ALLOWED}" OPTION; do
-        OPTARG="$(get_option_arg "${OPTARG:-}")"
-        case "$OPTION" in
+rearrange_script_options_new "$0" "$@"
+[ -n "$SCRIPT_PARAMS" ] && eval set -- "$SCRIPT_PARAMS"
 
-            # case of long options
-            -)  parse_long_option "$OPTARG" "${!OPTIND}"
-                case "$LONGOPTNAME" in
-                    *) echo " - [${OPTIND}] long option '${LONGOPTNAME}' with arg '${LONGOPTARG}'";;
-                    \?) echo " - [${OPTIND}] unknown long option '${LONGOPTNAME}'";;
-                esac
-                ;;
+parse_common_options_strict "$@"
 
-            # case of short options
-            *) echo " - [${OPTIND}] option '$OPTION' with arg '$OPTARG'";;
-            \?) echo " - [${OPTIND}] unknown option '$OPTION'";;
+# loop over options
+OPTIND=1
+while getopts ":${OPTIONS_ALLOWED}" OPTION; do
+    OPTARG="$(get_option_arg "${OPTARG:-}")"
+    case "$OPTION" in
 
-        esac
-    done
-    
-    # loop over arguments
-    while [[ "$ARGIND" -lt "${#SCRIPT_ARGS[@]}" ]]; do
-        get_next_argument
-        echo " - [${ARGIND}] argument is '$ARGUMENT'"
-    done
+        # case of long options
+        -)  parse_long_option "$OPTARG" "${!OPTIND}"
+            case "$LONGOPTNAME" in
+                *) echo " - [${OPTIND}] long option '${LONGOPTNAME}' with arg '${LONGOPTARG}'";;
+                \?) echo " - [${OPTIND}] unknown long option '${LONGOPTNAME}'";;
+            esac
+            ;;
+
+        # case of short options
+        *) echo " - [${OPTIND}] option '$OPTION' with arg '$OPTARG'";;
+        \?) echo " - [${OPTIND}] unknown option '$OPTION'";;
+
+    esac
+done
+
+# loop over arguments
+while [[ "$ARGIND" -lt "${#SCRIPT_ARGS[@]}" ]]; do
+    get_next_argument
+    echo " - [${ARGIND}] argument is '$ARGUMENT'"
+done
+```
 
 
 ### "old way" example
@@ -340,44 +376,46 @@ Below is a complete example of a script which first re-arrange the command line 
 parse the common options throwing an error for unknown options (taken from the `samples/getopts-test-old.sh`
 test script).
 
-    OPTIONS_ALLOWED="t:a${COMMON_OPTIONS_ALLOWED}"
-    LONG_OPTIONS_ALLOWED="test:,${COMMON_LONG_OPTIONS_ALLOWED}"
+```bash
+OPTIONS_ALLOWED="t:a${COMMON_OPTIONS_ALLOWED}"
+LONG_OPTIONS_ALLOWED="test:,${COMMON_LONG_OPTIONS_ALLOWED}"
 
-    rearrange_script_options "$@"
-    if [ "${#SCRIPT_OPTS[@]}" -gt 0 ] && [ "${#SCRIPT_ARGS[@]}" -eq 0 ];
-        then set -- "${SCRIPT_OPTS[@]}";
-    elif [ "${#SCRIPT_OPTS[@]}" -eq 0 ] && [ "${#SCRIPT_ARGS[@]}" -gt 0 ];
-        then set -- "${SCRIPT_ARGS[@]}";
-    elif [ "${#SCRIPT_OPTS[@]}" -gt 0 ] && [ "${#SCRIPT_ARGS[@]}" -gt 0 ];
-        then set -- "${SCRIPT_OPTS[@]}" -- "${SCRIPT_ARGS[@]}";
-    fi
+rearrange_script_options "$@"
+if [ "${#SCRIPT_OPTS[@]}" -gt 0 ] && [ "${#SCRIPT_ARGS[@]}" -eq 0 ];
+    then set -- "${SCRIPT_OPTS[@]}";
+elif [ "${#SCRIPT_OPTS[@]}" -eq 0 ] && [ "${#SCRIPT_ARGS[@]}" -gt 0 ];
+    then set -- "${SCRIPT_ARGS[@]}";
+elif [ "${#SCRIPT_OPTS[@]}" -gt 0 ] && [ "${#SCRIPT_ARGS[@]}" -gt 0 ];
+    then set -- "${SCRIPT_OPTS[@]}" -- "${SCRIPT_ARGS[@]}";
+fi
 
-    parse_common_options_strict
+parse_common_options_strict
 
-    # own options usage
-    OPTIND=1
-    while getopts ":at:${OPTIONS_ALLOWED}" OPTION; do
-        OPTARG="${OPTARG#=}"
-        case "$OPTION" in
-            t) _echo " - option 't': receiving argument \"${OPTARG}\"";;
-            a) echo " - test option A";;
-            -)  # for long options with argument, use fct 'get_long_option_arg ( $arg )'
-                LONGOPTARG="$(get_long_option_arg "$OPTARG")"
-                case "$OPTARG" in
-                    test*) _echo " - option 'test': receiving argument '${LONGOPTARG}'";;
-                    ?) echo " - unknown long option '$OPTARG'";;
-                esac ;;
-            ?) echo " - unknown option '$OPTION'";;
-        esac
-    done
+# own options usage
+OPTIND=1
+while getopts ":at:${OPTIONS_ALLOWED}" OPTION; do
+    OPTARG="${OPTARG#=}"
+    case "$OPTION" in
+        t) _echo " - option 't': receiving argument \"${OPTARG}\"";;
+        a) echo " - test option A";;
+        -)  # for long options with argument, use fct 'get_long_option_arg ( $arg )'
+            LONGOPTARG="$(get_long_option_arg "$OPTARG")"
+            case "$OPTARG" in
+                test*) _echo " - option 'test': receiving argument '${LONGOPTARG}'";;
+                ?) echo " - unknown long option '$OPTARG'";;
+            esac ;;
+        ?) echo " - unknown option '$OPTION'";;
+    esac
+done
 
-    # arguments usage
-    lastarg=$(get_last_argument)
-    echo " - last argument is '${lastarg}'"
+# arguments usage
+lastarg=$(get_last_argument)
+echo " - last argument is '${lastarg}'"
 
-    get_next_argument
-    echo " - first argument is '$ARGUMENT'"
-    get_next_argument
-    echo " - next argument is '$ARGUMENT'"
+get_next_argument
+echo " - first argument is '$ARGUMENT'"
+get_next_argument
+echo " - next argument is '$ARGUMENT'"
 
-    echo " - final 'ARGIND' is: $ARGIND"
+echo " - final 'ARGIND' is: $ARGIND"
+```

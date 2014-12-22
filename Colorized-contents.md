@@ -75,14 +75,20 @@ on user's system).
 
 To build the final colorized string, just run:
 
-    parse_color_tags "the string"
+```bash
+parse_color_tags "the string"
+```
 
 If your string is contained in a bash variable, you HAVE to surround the variable name between
 double quotes like:
 
-    parse_color_tags "$MYSTRING"
+```bash
+parse_color_tags "$MYSTRING"
+```
 
 If your string is contained in a bash variable, you HAVE to surround the variable name between
 double quotes like:
 
-    parsecolortags "$MYSTRING"
+```bash
+parsecolortags "$MYSTRING"
+```

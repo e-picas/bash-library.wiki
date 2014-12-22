@@ -15,7 +15,7 @@ he would in other languages.
 The script below is a simple test that shows that the best way to use booleans seems 
 to be `[ "$bool" = 'true' ] && echo 'is true' || echo 'is false';`:
 
-```
+```bash
 #!/bin/bash
 
 echo "##"
@@ -67,7 +67,7 @@ Stack trace:
 
 Please note that this has NOT been tested a lot (but it seems to work well for quite simple cases):
 
-```
+```bash
 echo "Stack trace:"
 local i=0
 for t in "${BASH_SOURCE[@]}"; do
@@ -105,23 +105,26 @@ and optionally:
 
 An install script could be:
 
-    PBL_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-    PREFIX=/usr/
-    mkdir -p "$PREFIX/"{lib/piwi-bash-library,bin,share/man/{man3,web}}
-    cp "$PBL_ROOT/bin/piwi-bash-library.bash" "$PREFIX/lib/piwi-bash-library/"
-    cp "$PBL_ROOT/man/piwi-bash-library.man" "$PREFIX/lib/piwi-bash-library/"
-    cp "$PBL_ROOT/man/piwi-bash-library.url" "$PREFIX/lib/piwi-bash-library/"
-    ln -s "$PREFIX/lib/piwi-bash-library/piwi-bash-library.bash" "$PREFIX/bin/piwi-bash-library"
-    chmod a+x "$PREFIX/lib/piwi-bash-library/piwi-bash-library.bash" "$PREFIX/bin/piwi-bash-library"
-    ln -s "$PREFIX/lib/piwi-bash-library/piwi-bash-library.man" "$PREFIX/share/man/man3/piwi-bash-library.3"
-    ln -s "$PREFIX/lib/piwi-bash-library/piwi-bash-library.url" "$PREFIX/share/man/web/"
+```bash
+PBL_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+PREFIX=/usr/
+mkdir -p "$PREFIX/"{lib/piwi-bash-library,bin,share/man/{man3,web}}
+cp "$PBL_ROOT/bin/piwi-bash-library.bash" "$PREFIX/lib/piwi-bash-library/"
+cp "$PBL_ROOT/man/piwi-bash-library.man" "$PREFIX/lib/piwi-bash-library/"
+cp "$PBL_ROOT/man/piwi-bash-library.url" "$PREFIX/lib/piwi-bash-library/"
+ln -s "$PREFIX/lib/piwi-bash-library/piwi-bash-library.bash" "$PREFIX/bin/piwi-bash-library"
+chmod a+x "$PREFIX/lib/piwi-bash-library/piwi-bash-library.bash" "$PREFIX/bin/piwi-bash-library"
+ln -s "$PREFIX/lib/piwi-bash-library/piwi-bash-library.man" "$PREFIX/share/man/man3/piwi-bash-library.3"
+ln -s "$PREFIX/lib/piwi-bash-library/piwi-bash-library.url" "$PREFIX/share/man/web/"
+```
 
 and optionally:
 
-    cp -r "$PBL_ROOT/demo" "$PREFIX/lib/piwi-bash-library/samples"
-    cp "$PBL_ROOT/README.md" "$PREFIX/lib/piwi-bash-library/piwi-bash-library-README.md"
-    cp "$PBL_ROOT/DOCUMENTATION.md" "$PREFIX/lib/piwi-bash-library/piwi-bash-library-DOC.md"
-
+```bash
+cp -r "$PBL_ROOT/demo" "$PREFIX/lib/piwi-bash-library/samples"
+cp "$PBL_ROOT/README.md" "$PREFIX/lib/piwi-bash-library/piwi-bash-library-README.md"
+cp "$PBL_ROOT/DOCUMENTATION.md" "$PREFIX/lib/piwi-bash-library/piwi-bash-library-DOC.md"
+```
 
 ### Local installation
 
@@ -133,20 +136,24 @@ If the project has a `bin` directory:
 
 An install script could be:
 
-    PBL_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-    PREFIX=[>> PROJECT ROOT DIR <<]
-    mkdir -p "$PREFIX/piwi-bash-library"
-    cp "$PBL_ROOT/bin/piwi-bash-library.bash" "$PREFIX/piwi-bash-library/"
-    cp "$PBL_ROOT/man/piwi-bash-library.man" "$PREFIX/piwi-bash-library/"
-    cp "$PBL_ROOT/man/piwi-bash-library.url" "$PREFIX/piwi-bash-library/"
-    chmod a+x "$PREFIX/piwi-bash-library/piwi-bash-library.bash"
-    [ -d "$PREFIX/bin" ] && ln -s "$PREFIX/piwi-bash-library/piwi-bash-library.bash" "$PREFIX/bin/piwi-bash-library"
+```bash
+PBL_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+PREFIX=[>> PROJECT ROOT DIR <<]
+mkdir -p "$PREFIX/piwi-bash-library"
+cp "$PBL_ROOT/bin/piwi-bash-library.bash" "$PREFIX/piwi-bash-library/"
+cp "$PBL_ROOT/man/piwi-bash-library.man" "$PREFIX/piwi-bash-library/"
+cp "$PBL_ROOT/man/piwi-bash-library.url" "$PREFIX/piwi-bash-library/"
+chmod a+x "$PREFIX/piwi-bash-library/piwi-bash-library.bash"
+[ -d "$PREFIX/bin" ] && ln -s "$PREFIX/piwi-bash-library/piwi-bash-library.bash" "$PREFIX/bin/piwi-bash-library"
+```
 
 and optionally:
 
-    cp -r "$PBL_ROOT/demo" "$PREFIX/piwi-bash-library/samples"
-    cp "$PBL_ROOT/README.md" "$PREFIX/piwi-bash-library/piwi-bash-library-README.md"
-    cp "$PBL_ROOT/DOCUMENTATION.md" "$PREFIX/piwi-bash-library/piwi-bash-library-DOC.md"
+```bash
+cp -r "$PBL_ROOT/demo" "$PREFIX/piwi-bash-library/samples"
+cp "$PBL_ROOT/README.md" "$PREFIX/piwi-bash-library/piwi-bash-library-README.md"
+cp "$PBL_ROOT/DOCUMENTATION.md" "$PREFIX/piwi-bash-library/piwi-bash-library-DOC.md"
+```
 
 
 Search about script options, arguments and piped input
@@ -162,11 +169,13 @@ The goal is to be able to:
 If the `getopt` command is available and is the "new" version, the best seems
 to let it re-arrange options as it works quite fine in most of cases:
 
-    getopt --test > /dev/null
-    if [ -n $? ] && [ $? -ne 4 ]; then
-        echo "your version og 'getopt' is not enough!" >2
-        exit 1
-    fi
+```bash
+getopt --test > /dev/null
+if [ -n $? ] && [ $? -ne 4 ]; then
+    echo "your version og 'getopt' is not enough!" >2
+    exit 1
+fi
+```
 
 The rules for options' arguments must be:
 
@@ -185,78 +194,80 @@ The rules for options' arguments must be:
         equal sign (no space is allowed as the argument is optional)
 
 
-    # command line "as is"
-    echo "> original script's arguments are: $*"
-    
-    # read any piped content via '/dev/stdin'
-    read_from_pipe '/dev/stdin'
-    echo "> piped content is: $SCRIPT_INPUT"
-    
-    # definitions of short and long options
-    OPTIONS_ALLOWED="t:u::a${COMMON_OPTIONS_ALLOWED}"
-    LONG_OPTIONS_ALLOWED="test1:,test2::,${COMMON_LONG_OPTIONS_ALLOWED}"
-    
-    # check
-    echo "> short options are: ${OPTIONS_ALLOWED}"
-    shortopts_table=( $(get_short_options_array) )
-    echo "> short options table is: ${shortopts_table[@]}"
-    echo "> long options are: ${LONG_OPTIONS_ALLOWED}"
-    longopts_table=( $(get_long_options_array) )
-    echo "> long options table is: ${longopts_table[@]}"
-    
-    # rearrangement of options & arguments using 'getopt'
-    rearrange_script_options_new "$0" "$@"
-    echo "> SCRIPT_PARAMS are: $SCRIPT_PARAMS"
-    eval set -- "$SCRIPT_PARAMS"
-    
-    # check of new script arguments
-    echo "> script's arguments are now:"
-    echo "  $*"
-    
-    # loop over options
-    OPTIND=1
-    while getopts ":${OPTIONS_ALLOWED}" OPTION; do
-    
-        # OPTIND is the current option index
-    
-        # OPTNAME should be the one letter name of short option
-        OPTNAME="$OPTION"
-    
-        # OPTARG should be the optional argument of the option
-        OPTARG="$(get_option_arg "${OPTARG:-}")"
+```bash
+# command line "as is"
+echo "> original script's arguments are: $*"
 
-        #echo "> for option index '${OPTIND}' option is '${OPTNAME}' with argument '${OPTARG}'"
-        case "$OPTNAME" in
-    
-            # case of long options
-            -)
-    
-                # LONGOPTIND should be the same as OPTIND
-    
-                # LONGOPTNAME should be the name of the long option
-                LONGOPTNAME="$(get_long_option "$OPTARG")"
-    
-                # LONGOPTARG should be the required or optional argument of the option
-                LONGOPTARG="$(get_long_option_arg "$OPTARG")"
-                # special load of arg if it is required (no mandatory equal sign)
-                optiondef_ind=$(array_search "$LONGOPTNAME" "${longopts_table[@]}")
-                [ -z "$optiondef_ind" ] && optiondef_ind=$(array_search "${LONGOPTNAME}:" "${longopts_table[@]}");
-                [ -z "$optiondef_ind" ] && optiondef_ind=$(array_search "${LONGOPTNAME}::" "${longopts_table[@]}");
-                optiondef="${longopts_table[${optiondef_ind}]}"
-                if [ -n "$LONGOPTARG" ]||[ "${optiondef: -1}" = ':' ]; then
-                    LONGOPTARG="${!OPTIND}"
-                    OPTIND=$((OPTIND + 1))
-                fi
-    
-                case "$LONGOPTION" in
-                    *) echo " - [${OPTIND}] long option '${LONGOPTNAME}' with arg '${LONGOPTARG}'";;
-                    \?) echo " - [${OPTIND}] unknown long option '${LONGOPTNAME}'";;
-                esac
-                ;;
-    
-            # case of short options
-            *) echo " - [${OPTIND}] option '$OPTION' with arg '$OPTARG'";;
-            \?) echo " - [${OPTIND}] unknown option '$OPTION'";;
-    
-        esac
-    done
+# read any piped content via '/dev/stdin'
+read_from_pipe '/dev/stdin'
+echo "> piped content is: $SCRIPT_INPUT"
+
+# definitions of short and long options
+OPTIONS_ALLOWED="t:u::a${COMMON_OPTIONS_ALLOWED}"
+LONG_OPTIONS_ALLOWED="test1:,test2::,${COMMON_LONG_OPTIONS_ALLOWED}"
+
+# check
+echo "> short options are: ${OPTIONS_ALLOWED}"
+shortopts_table=( $(get_short_options_array) )
+echo "> short options table is: ${shortopts_table[@]}"
+echo "> long options are: ${LONG_OPTIONS_ALLOWED}"
+longopts_table=( $(get_long_options_array) )
+echo "> long options table is: ${longopts_table[@]}"
+
+# rearrangement of options & arguments using 'getopt'
+rearrange_script_options_new "$0" "$@"
+echo "> SCRIPT_PARAMS are: $SCRIPT_PARAMS"
+eval set -- "$SCRIPT_PARAMS"
+
+# check of new script arguments
+echo "> script's arguments are now:"
+echo "  $*"
+
+# loop over options
+OPTIND=1
+while getopts ":${OPTIONS_ALLOWED}" OPTION; do
+
+    # OPTIND is the current option index
+
+    # OPTNAME should be the one letter name of short option
+    OPTNAME="$OPTION"
+
+    # OPTARG should be the optional argument of the option
+    OPTARG="$(get_option_arg "${OPTARG:-}")"
+
+    #echo "> for option index '${OPTIND}' option is '${OPTNAME}' with argument '${OPTARG}'"
+    case "$OPTNAME" in
+
+        # case of long options
+        -)
+
+            # LONGOPTIND should be the same as OPTIND
+
+            # LONGOPTNAME should be the name of the long option
+            LONGOPTNAME="$(get_long_option "$OPTARG")"
+
+            # LONGOPTARG should be the required or optional argument of the option
+            LONGOPTARG="$(get_long_option_arg "$OPTARG")"
+            # special load of arg if it is required (no mandatory equal sign)
+            optiondef_ind=$(array_search "$LONGOPTNAME" "${longopts_table[@]}")
+            [ -z "$optiondef_ind" ] && optiondef_ind=$(array_search "${LONGOPTNAME}:" "${longopts_table[@]}");
+            [ -z "$optiondef_ind" ] && optiondef_ind=$(array_search "${LONGOPTNAME}::" "${longopts_table[@]}");
+            optiondef="${longopts_table[${optiondef_ind}]}"
+            if [ -n "$LONGOPTARG" ]||[ "${optiondef: -1}" = ':' ]; then
+                LONGOPTARG="${!OPTIND}"
+                OPTIND=$((OPTIND + 1))
+            fi
+
+            case "$LONGOPTION" in
+                *) echo " - [${OPTIND}] long option '${LONGOPTNAME}' with arg '${LONGOPTARG}'";;
+                \?) echo " - [${OPTIND}] unknown long option '${LONGOPTNAME}'";;
+            esac
+            ;;
+
+        # case of short options
+        *) echo " - [${OPTIND}] option '$OPTION' with arg '$OPTARG'";;
+        \?) echo " - [${OPTIND}] unknown option '$OPTION'";;
+
+    esac
+done
+```

@@ -24,26 +24,30 @@ The library handles the following "actions" to manage a script installation:
 
 First of all, you need to define the following constants in your script:
 
-    # script's GIT repository URL
-    SCRIPT_REPOSITORY_URL="http://path/to/your/git/repo"
-    # list of files to install
-    SCRIPT_FILES=( my-script.sh my-script.man my-script.ini my-script-info.txt )
-    # list of files considered as scripts (optional)
-    SCRIPT_FILES_BIN=( my-script.sh )
-    # list of files considered as manpages (optional)
-    SCRIPT_FILES_MAN=( my-script.man )
-    # list of files considered as configuration (optional)
-    SCRIPT_FILES_CONF=( my-script.ini )
+```bash
+# script's GIT repository URL
+SCRIPT_REPOSITORY_URL="http://path/to/your/git/repo"
+# list of files to install
+SCRIPT_FILES=( my-script.sh my-script.man my-script.ini my-script-info.txt )
+# list of files considered as scripts (optional)
+SCRIPT_FILES_BIN=( my-script.sh )
+# list of files considered as manpages (optional)
+SCRIPT_FILES_MAN=( my-script.man )
+# list of files considered as configuration (optional)
+SCRIPT_FILES_CONF=( my-script.ini )
+```
 
 Then, the installation wizard will use the following constants during each installation
 step:
 
-    # directory to install the script
-    LIBINST_TARGET=""
-    # directory of the local clone
-    LIBINST_CLONE=""
-    # branch to install
-    LIBINST_BRANCH='master'
+```bash
+# directory to install the script
+LIBINST_TARGET=""
+# directory of the local clone
+LIBINST_CLONE=""
+# branch to install
+LIBINST_BRANCH='master'
+```
 
 ### Install
 
